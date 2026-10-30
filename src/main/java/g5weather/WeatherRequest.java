@@ -1,5 +1,6 @@
 package g5weather;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -27,6 +28,13 @@ class WeatherRequest {
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-        Files.writeString(Path.of("weather.json"), response.body()); // output location can be changed -ashley
+        Files.writeString(Path.of("weather.json"), response.body()); // this is now redundant unless we want to keep the JSON code to look at ourselves ! - ashley
+
+        ObjectMapper mapper = new ObjectMapper();
+        WeatherData weather = mapper.readValue(response.body(), WeatherData.class);
+
+        // example code, feel free to remove, just showing now it works yay! -ashley
+        double temp = weather.getCurrent().getTemperature();
+        System.out.println("Current temp: " + temp);
     }
 }

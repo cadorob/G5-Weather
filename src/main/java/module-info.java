@@ -3,7 +3,9 @@ module g5weather {
     requires javafx.fxml;
     requires java.net.http;
     requires com.fasterxml.jackson.annotation;
+    requires com.fasterxml.jackson.core;
+    requires com.fasterxml.jackson.databind;
 
-    opens g5weather to javafx.fxml;
+    opens g5weather to javafx.fxml, com.fasterxml.jackson.databind;
     exports g5weather;
 }

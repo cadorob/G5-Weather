@@ -1,8 +1,16 @@
 package g5weather;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true) // added this so if it runs into any unused JSON it wont explode -ashley
 public class WeatherData {
+    @JsonProperty("latitude")
+    private double latitude;
+    @JsonProperty("longitude")
+    private double longitude;
+
+
     private Current current;
     private Hourly hourly;
     private Daily daily;
@@ -12,6 +20,7 @@ public class WeatherData {
     public Hourly getHourly() { return hourly; }
     public Daily getDaily() { return daily; }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Current {
         private String time;
 
@@ -59,6 +68,7 @@ public class WeatherData {
         public int getWeatherCode() { return weatherCode; }
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Hourly {
         // TODO figure out how this corresponds to each hour; where it all pairs.
         private List<String> time;
@@ -78,6 +88,7 @@ public class WeatherData {
         public List<Double> getWindSpeed() { return windSpeed; }
     }
 
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Daily {
         private List<String> time;
 
