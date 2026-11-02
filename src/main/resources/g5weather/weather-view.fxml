@@ -1,15 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="g5weather.WeatherController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
-</VBox>
+<StackPane fx:id="spMain" minHeight="490.0" minWidth="835.0" prefHeight="565.0" prefWidth="960.0" style="-fx-background-color: #81b7e3;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="g5weather.WeatherController">
+   <padding>
+      <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+   </padding>
+   <children>
+      <HBox fillHeight="true" spacing="24.0">
+         <children>
+            <VBox alignment="TOP_LEFT" maxWidth="340.0" minWidth="300.0" prefWidth="320.0" spacing="14.0" HBox.hgrow="NEVER">
+               <children>
+                  <HBox fx:id="topBar" alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="btnSettings" accessibleText="Settings" mnemonicParsing="false" prefHeight="44.0" prefWidth="88.0" text="Settings" textAlignment="CENTER" />
+                        <ComboBox fx:id="cmbUnit" prefHeight="44.0" prefWidth="88.0" value="°F">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="°F" />
+                                 <String fx:value="°C" />
+                                 <String fx:value="K" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" maxHeight="224.0" minHeight="224.0" prefHeight="224.0">
+                     <children>
+                        <ImageView fx:id="imgView" fitHeight="224.0" fitWidth="320.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/partly_cloudy.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </HBox>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <padding>
+                        <Insets bottom="0.0" left="36.0" right="12.0" top="0.0" />
+                     </padding>
+                     <children>
+                        <Label fx:id="lblLeftTemperature" text="71°">
+                           <font>
+                              <Font size="50.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblLeftConditions" text="Partly cloudy" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label fx:id="lblLeftLocation" text="Chicago, IL" />
+                              <Button fx:id="btnLeftSearch" accessibleText="Search or detect location" mnemonicParsing="false" onAction="#openLocationView" text="Search" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <VBox minWidth="440.0" spacing="14.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="0.0">
+                     <children>
+                        <ToggleButton fx:id="btnTogOverview" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" selected="true" text="Overview" HBox.hgrow="ALWAYS">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="weatherTabs" />
+                           </toggleGroup>
+                        </ToggleButton>
+                        <ToggleButton fx:id="btnTogWeather" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Weather" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogTemperature" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Temperature" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogHumidity" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Humidity" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogMore" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="More" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+                  <StackPane fx:id="spContent" VBox.vgrow="ALWAYS">
+                     <padding>
+                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                     </padding>
+                  </StackPane>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</StackPane>
