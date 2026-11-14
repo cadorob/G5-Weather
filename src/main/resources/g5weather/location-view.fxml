@@ -16,6 +16,7 @@
    <padding>
       <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
    </padding>
+   <!-- Location search and detection -->
    <center>
       <VBox alignment="TOP_LEFT" spacing="12.0">
          <children>
@@ -28,7 +29,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Button fx:id="btnDetectLocation" mnemonicParsing="false" prefHeight="34.0" text="Use my current location" />
+                  <Button fx:id="btnDetectLocation" mnemonicParsing="false" onAction="#detectCurrentLocation" prefHeight="34.0" text="Use my current location" />
                   <CheckBox fx:id="chkAutoUpdateLocation" mnemonicParsing="false" text="Automatically update my location" wrapText="true" />
                </children>
             </HBox>
@@ -46,6 +47,7 @@
          </children>
       </VBox>
    </center>
+   <!-- Dialog buttons -->
    <bottom>
       <VBox spacing="12.0">
          <padding>

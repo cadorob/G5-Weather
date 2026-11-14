@@ -4,13 +4,13 @@ target/
 !**/src/test/**/target/
 .kotlin
 
-### IntelliJ IDEA ###
+# IntelliJ files
 .idea/
 *.iws
 *.iml
 *.ipr
 
-### Eclipse ###
+# Eclipse files
 .apt_generated
 .classpath
 .factorypath
@@ -19,7 +19,7 @@ target/
 .springBeans
 .sts4-cache
 
-### NetBeans ###
+# NetBeans files
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,8 +29,17 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# VS Code files
 .vscode/
 
-### Mac OS ###
+# macOS files
 .DS_Store
+
+# Windows helper build files
+/LocationWindows/*
+!/LocationWindows/LocationWindows.cpp
+!/LocationWindows/CMakeLists.txt
+
+# Keep the Windows helper executable
+/bin/*
+!/bin/LocationWindows.exe
