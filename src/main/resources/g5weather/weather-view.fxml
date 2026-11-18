@@ -83,10 +83,22 @@
                         <ToggleButton fx:id="btnTogMore" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="More" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
                      </children>
                   </HBox>
-                  <StackPane fx:id="spContent" VBox.vgrow="ALWAYS">
+                  <StackPane fx:id="spContent" alignment="CENTER" VBox.vgrow="ALWAYS">
                      <padding>
                         <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
                      </padding>
+                     <children>
+                        <VBox maxHeight="110.0" maxWidth="560.0" spacing="10.0" style="-fx-background-color: rgba(255,255,255,0.42); -fx-background-radius: 10; -fx-padding: 12;">
+                           <children>
+                              <Label text="Hourly forecast" textFill="#19324a">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <HBox fx:id="hourlyForecast" alignment="CENTER" maxWidth="Infinity" prefHeight="48.0" spacing="0.0" />
+                           </children>
+                        </VBox>
+                     </children>
                   </StackPane>
                </children>
             </VBox>

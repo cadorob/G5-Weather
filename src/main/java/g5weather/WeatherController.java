@@ -1,17 +1,50 @@
 package g5weather;
 
+import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
 public class WeatherController {
+    private static final int[] HOURLY_TEMPERATURES = {71, 72, 73, 74, 74, 73, 72, 70, 69, 68, 68, 67};
+    private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a");
+
     @FXML
     private Button btnLeftSearch;
+
+    @FXML
+    private HBox hourlyForecast;
+
+    @FXML
+    private void initialize() {
+        LocalTime currentHour = LocalTime.now().withMinute(0).withSecond(0).withNano(0);
+
+        for (int hour = 0; hour < HOURLY_TEMPERATURES.length; hour++) {
+            VBox forecastHour = new VBox(6);
+            forecastHour.setAlignment(javafx.geometry.Pos.CENTER);
+            forecastHour.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(forecastHour, Priority.ALWAYS);
+
+            Label time = new Label(currentHour.plusHours(hour).format(HOUR_FORMAT));
+            time.setStyle("-fx-font-size: 9px; -fx-text-fill: #36536b;");
+
+            Label temperature = new Label(HOURLY_TEMPERATURES[hour] + "°");
+            temperature.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #19324a;");
+
+            forecastHour.getChildren().addAll(time, temperature);
+            hourlyForecast.getChildren().add(forecastHour);
+        }
+    }
 
     @FXML
     private void openLocationView() throws IOException {
