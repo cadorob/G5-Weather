@@ -6,10 +6,10 @@ import java.time.format.DateTimeFormatter;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -22,6 +22,9 @@ public class WeatherController {
 
     @FXML
     private Button btnLeftSearch;
+
+    @FXML
+    private Label dashboardLocationLabel;
 
     @FXML
     private HBox hourlyForecast;
@@ -56,6 +59,8 @@ public class WeatherController {
         Stage dialog = new Stage();
         dialog.setTitle("Choose Location");
         dialog.setScene(new Scene(loader.load()));
+        LocationController locationController = loader.getController();
+        locationController.setOnLocationSelected(location -> dashboardLocationLabel.setText(location.displayName()));
         dialog.initOwner(btnLeftSearch.getScene().getWindow());
         dialog.initModality(Modality.WINDOW_MODAL);
         dialog.setResizable(false);

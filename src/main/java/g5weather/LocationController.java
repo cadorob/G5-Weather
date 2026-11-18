@@ -1,13 +1,14 @@
 package g5weather;
 
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
-
-import java.util.concurrent.CompletableFuture;
 
 public class LocationController {
     @FXML
@@ -51,5 +52,24 @@ public class LocationController {
     private void cancelLocationView() {
         Stage stage = (Stage) btnCancel.getScene().getWindow();
         stage.close();
+    }
+
+    // LocationController
+    private Consumer<LocationResult> onLocationSelected = location -> {};
+
+    public void setOnLocationSelected(Consumer<LocationResult> callback) {
+        onLocationSelected = callback;
+    }
+
+    @FXML
+    private void saveLocation() {
+        LocationResult selected = lstLocations.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            lblLocationStatus.setText("Select a location first.");
+            return;
+        }
+
+        onLocationSelected.accept(selected);
+        ((Stage) btnCancel.getScene().getWindow()).close();
     }
 }

@@ -60,7 +60,7 @@
                         <Label fx:id="lblLeftConditions" text="Partly cloudy" />
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                            <children>
-                              <Label fx:id="lblLeftLocation" text="Chicago, IL" />
+                              <Label fx:id="dashboardLocationLabel" text="Chicago, IL" />
                               <Button fx:id="btnLeftSearch" accessibleText="Search or detect location" mnemonicParsing="false" onAction="#openLocationView" text="Search" />
                            </children>
                         </HBox>

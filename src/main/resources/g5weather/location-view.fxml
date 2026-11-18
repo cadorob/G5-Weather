@@ -59,7 +59,7 @@
                <children>
                   <Button fx:id="btnCancel" mnemonicParsing="false" onAction="#cancelLocationView" text="Cancel" />
                   <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnSaveLocation" mnemonicParsing="false" text="Save and Close" />
+                  <Button fx:id="btnSaveLocation" mnemonicParsing="false" onAction="#saveLocation" text="Save and Close" />
                </children>
             </HBox>
          </children>
