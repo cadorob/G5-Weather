@@ -30,16 +30,16 @@ public class WeatherController {
         LocalTime currentHour = LocalTime.now().withMinute(0).withSecond(0).withNano(0);
 
         for (int hour = 0; hour < HOURLY_TEMPERATURES.length; hour++) {
-            VBox forecastHour = new VBox(6);
+            VBox forecastHour = new VBox(8);
             forecastHour.setAlignment(javafx.geometry.Pos.CENTER);
             forecastHour.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(forecastHour, Priority.ALWAYS);
 
             Label time = new Label(currentHour.plusHours(hour).format(HOUR_FORMAT));
-            time.setStyle("-fx-font-size: 9px; -fx-text-fill: #36536b;");
+            time.setStyle("-fx-font-size: 10px; -fx-text-fill: #36536b;");
 
             Label temperature = new Label(HOURLY_TEMPERATURES[hour] + "°");
-            temperature.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #19324a;");
+            temperature.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #19324a;");
 
             forecastHour.getChildren().addAll(time, temperature);
             hourlyForecast.getChildren().add(forecastHour);
