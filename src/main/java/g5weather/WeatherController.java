@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -33,6 +34,8 @@ public class WeatherController {
             VBox forecastHour = new VBox(8);
             forecastHour.setAlignment(javafx.geometry.Pos.CENTER);
             forecastHour.setMaxWidth(Double.MAX_VALUE);
+            forecastHour.setPadding(new Insets(4, 2, 4, 2));
+            forecastHour.setStyle("-fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 4; -fx-border-color: rgba(25,50,74,0.22); -fx-border-radius: 4; -fx-border-width: 1;");
             HBox.setHgrow(forecastHour, Priority.ALWAYS);
 
             Label time = new Label(currentHour.plusHours(hour).format(HOUR_FORMAT));
