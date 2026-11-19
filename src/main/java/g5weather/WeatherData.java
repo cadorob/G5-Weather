@@ -16,6 +16,8 @@ public class WeatherData {
     private Daily daily;
     // these class names have to correspond to the JSON objects -ashley
 
+    public double getLatitude() { return latitude; }
+    public double getLongitude() { return longitude; }
     public Current getCurrent() { return current; }
     public Hourly getHourly() { return hourly; }
     public Daily getDaily() { return daily; }
