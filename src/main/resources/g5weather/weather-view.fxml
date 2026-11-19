@@ -114,7 +114,7 @@
                                                 <Font name="System Bold" size="10.0" />
                                              </font>
                                           </Label>
-                                          <Label text="62%" textFill="#19324a">
+                                          <Label fx:id="humidityLabel" text="--" textFill="#19324a">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -128,7 +128,7 @@
                                                 <Font name="System Bold" size="10.0" />
                                              </font>
                                           </Label>
-                                          <Label text="8 mph" textFill="#19324a">
+                                          <Label fx:id="windLabel" text="--" textFill="#19324a">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
