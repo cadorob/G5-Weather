@@ -3,7 +3,9 @@ package g5weather;
 import java.io.IOException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.concurrent.CompletableFuture;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -28,6 +30,9 @@ public class WeatherController {
 
     @FXML
     private HBox hourlyForecast;
+
+    @FXML
+    private Label lblLeftTemperature;
 
     @FXML
     private void initialize() {
@@ -60,7 +65,25 @@ public class WeatherController {
         dialog.setTitle("Choose Location");
         dialog.setScene(new Scene(loader.load()));
         LocationController locationController = loader.getController();
-        locationController.setOnLocationSelected(location -> dashboardLocationLabel.setText(location.displayName()));
+        // Callback for when location is selected
+        locationController.setOnLocationSelected(location -> {
+            dashboardLocationLabel.setText(location.displayName());
+            lblLeftTemperature.setText("Loading...");
+
+            CompletableFuture.supplyAsync(() -> {
+                try {
+                    return WeatherRequest.fetch(location);
+                } catch (IOException | InterruptedException exception) {
+                    throw new RuntimeException(exception);
+                }
+            }).thenAccept(weather -> Platform.runLater(() -> {
+                double temperature = weather.getCurrent().getTemperature();
+                lblLeftTemperature.setText(String.format("%.0f°", temperature));
+            })).exceptionally(error -> {
+                Platform.runLater(() -> lblLeftTemperature.setText("--"));
+                return null;
+            });
+        });
         dialog.initOwner(btnLeftSearch.getScene().getWindow());
         dialog.initModality(Modality.WINDOW_MODAL);
         dialog.setResizable(false);
