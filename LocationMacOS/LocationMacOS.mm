@@ -25,7 +25,7 @@
     }
 
     CLAuthorizationStatus status = [self.manager authorizationStatus];
-    if (status == kCLAuthorizationStatusAuthorizedAlways || status == kCLAuthorizationStatusAuthorizedWhenInUse)
+    if (status == kCLAuthorizationStatusAuthorized)
         [self.manager requestLocation];
     else if (status == kCLAuthorizationStatusNotDetermined)
         [self.manager requestWhenInUseAuthorization];
@@ -38,7 +38,7 @@
         return;
 
     CLAuthorizationStatus status = [manager authorizationStatus];
-    if (status == kCLAuthorizationStatusAuthorizedAlways || status == kCLAuthorizationStatusAuthorizedWhenInUse)
+    if (status == kCLAuthorizationStatusAuthorized)
         [manager requestLocation];
     else if (status == kCLAuthorizationStatusDenied || status == kCLAuthorizationStatusRestricted)
         [self finishWithStatus:@"denied"];
