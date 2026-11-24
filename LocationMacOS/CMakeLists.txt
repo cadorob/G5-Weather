@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.25)
+project(G5WeatherLocationMacOS LANGUAGES CXX OBJCXX)
+
+add_executable(LocationMacOS LocationMacOS.mm)
+target_compile_features(LocationMacOS PRIVATE cxx_std_20)
+target_compile_options(LocationMacOS PRIVATE "-fobjc-arc")
+target_link_libraries(LocationMacOS PRIVATE "-framework Cocoa" "-framework CoreLocation")
+target_link_options(LocationMacOS PRIVATE "LINKER:-sectcreate,__TEXT,__info_plist,${CMAKE_CURRENT_SOURCE_DIR}/Info.plist")
+set_target_properties(LocationMacOS PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../bin")
+foreach(configuration DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+    set_target_properties(LocationMacOS PROPERTIES "RUNTIME_OUTPUT_DIRECTORY_${configuration}" "${CMAKE_CURRENT_SOURCE_DIR}/../bin")
+endforeach()

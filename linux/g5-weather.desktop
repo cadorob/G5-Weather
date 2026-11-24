@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=G5 Weather
+Comment=Weather forecast
+Exec=/path/to/G5-Weather/launcher
+Terminal=false
+Categories=Utility;

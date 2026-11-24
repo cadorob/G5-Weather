@@ -27,7 +27,7 @@ public final class LocationGeocoder {
     // Hold one suggested place
     private record Place(String city, String region, String country, String countryCode, String provider) {}
 
-    public List<LocationResult> lookup(LocationWindows.Coordinates coordinates) {
+    public List<LocationResult> lookup(LocationCoordinates coordinates, String source) {
         // Ask two services for place names
         CompletableFuture<Place> bigDataCloud = CompletableFuture.supplyAsync(() -> fromBigDataCloud(coordinates));
         CompletableFuture<Place> nominatim = CompletableFuture.supplyAsync(() -> fromNominatim(coordinates));
@@ -47,7 +47,7 @@ public final class LocationGeocoder {
         }
 
         if (places.isEmpty())
-            return List.of(new LocationResult("", "", "", "", coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), "Windows", 1, 1, "Windows coordinates"));
+            return List.of(new LocationResult("", "", "", "", coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), source, 1, 1, source + " coordinates"));
 
         // Group the matching city names
         List<List<Place>> groups = new ArrayList<>();
@@ -62,7 +62,7 @@ public final class LocationGeocoder {
         return groups.stream().map(group -> {
             Place first = group.getFirst();
             String providers = group.stream().map(Place::provider).collect(Collectors.joining(", "));
-            return new LocationResult(first.city(), first.region(), first.country(), first.countryCode(), coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), "Windows", group.size(), places.size(), providers);
+            return new LocationResult(first.city(), first.region(), first.country(), first.countryCode(), coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), source, group.size(), places.size(), providers);
         }).sorted(Comparator.comparingInt(LocationResult::agreement).reversed().thenComparing(LocationResult::displayName)).toList();	// put matching results first
     }
 
@@ -80,7 +80,7 @@ public final class LocationGeocoder {
     }
 
     // Get a place name from BigDataCloud
-    private Place fromBigDataCloud(LocationWindows.Coordinates position) {
+    private Place fromBigDataCloud(LocationCoordinates position) {
         try {
             String uri = String.format(Locale.ROOT, "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=%.6f&longitude=%.6f&localityLanguage=en", position.latitude(), position.longitude());
             JsonNode data = request(uri);
@@ -91,7 +91,7 @@ public final class LocationGeocoder {
     }
 
     // Get a place name from Nominatim
-    private Place fromNominatim(LocationWindows.Coordinates position) {
+    private Place fromNominatim(LocationCoordinates position) {
         try {
             String uri = String.format(Locale.ROOT, "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&addressdetails=1&lat=%.6f&lon=%.6f", position.latitude(), position.longitude());
             JsonNode address = request(uri).path("address");
@@ -103,7 +103,7 @@ public final class LocationGeocoder {
     }
 
     // Get a nearby city from GeoNames
-    private Place fromGeoNames(LocationWindows.Coordinates position, String username) {
+    private Place fromGeoNames(LocationCoordinates position, String username) {
         try {
             String uri = String.format(Locale.ROOT, "https://secure.geonames.org/findNearbyPlaceNameJSON?lat=%.6f&lng=%.6f&username=%s&maxRows=1", position.latitude(), position.longitude(), URLEncoder.encode(username, StandardCharsets.UTF_8));
             JsonNode locations = request(uri).path("geonames");

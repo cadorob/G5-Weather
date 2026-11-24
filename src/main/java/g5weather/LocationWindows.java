@@ -14,11 +14,8 @@ public final class LocationWindows {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final long HELPER_TIMEOUT_SECONDS = 40;
 
-    // Hold coordinates from Windows
-    public record Coordinates(double latitude, double longitude, double accuracyMeters) {}
-
     // Read one location from the helper
-    public Coordinates detect() throws IOException, InterruptedException {
+    public LocationCoordinates detect() throws IOException, InterruptedException {
         String configuredPath = System.getProperty("g5weather.windows.helper", "").strip();
         Path helper = configuredPath.isBlank() ? Path.of("bin", "LocationWindows.exe").toAbsolutePath().normalize() : Path.of(configuredPath).toAbsolutePath().normalize();	// use the custom path if set
         if (!Files.isRegularFile(helper))
@@ -44,7 +41,7 @@ public final class LocationWindows {
             double accuracy = reply.path("accuracyMeters").isNumber() ? reply.path("accuracyMeters").asDouble(Double.NaN) : Double.NaN;
             if (!Double.isFinite(latitude) || !Double.isFinite(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
                 throw new IOException("Windows location helper returned invalid coordinates");
-            return new Coordinates(latitude, longitude, Double.isFinite(accuracy) && accuracy >= 0 ? accuracy : Double.NaN);
+            return new LocationCoordinates(latitude, longitude, Double.isFinite(accuracy) && accuracy >= 0 ? accuracy : Double.NaN);
         } finally {
             if (process.isAlive())
                 process.destroyForcibly();

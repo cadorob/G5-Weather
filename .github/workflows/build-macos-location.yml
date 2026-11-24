@@ -1,0 +1,38 @@
+name: Build macOS location helper
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure universal macOS build
+        run: cmake -S LocationMacOS -B LocationMacOS/build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+
+      - name: Build helper
+        run: cmake --build LocationMacOS/build --config Release --parallel 2
+
+      - name: Verify executable and architectures
+        run: |
+          test -f bin/LocationMacOS
+          lipo -archs bin/LocationMacOS
+
+      - name: Ad-hoc sign for development testing
+        run: codesign --force --sign - bin/LocationMacOS
+
+      - name: Package executable
+        run: ditto -c -k --keepParent bin/LocationMacOS LocationMacOS.zip
+
+      - name: Upload compiled helper
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocationMacOS-universal
+          path: LocationMacOS.zip
+          if-no-files-found: error

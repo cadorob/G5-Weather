@@ -35,6 +35,10 @@ build/
 # macOS files
 .DS_Store
 
+# macOS helper build files
+/LocationMacOS/build/
+/LocationMacOS/out/
+
 # Windows helper build files
 /LocationWindows/*
 !/LocationWindows/LocationWindows.cpp
@@ -43,3 +47,4 @@ build/
 # Keep the Windows helper executable
 /bin/*
 !/bin/LocationWindows.exe
+!/bin/LocationMacOS
