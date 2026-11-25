@@ -72,10 +72,9 @@
                               <ToggleGroup fx:id="weatherTabs" />
                            </toggleGroup>
                         </ToggleButton>
-                        <ToggleButton fx:id="btnTogWeather" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Weather" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
-                        <ToggleButton fx:id="btnTogTemperature" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Temperature" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
-                        <ToggleButton fx:id="btnTogHumidity" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Humidity" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
-                        <ToggleButton fx:id="btnTogMore" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="More" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogWeather" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Weekly Forecast" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogTemperature" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="Precipitation" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
+                        <ToggleButton fx:id="btnTogHumidity" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" text="About" toggleGroup="$weatherTabs" HBox.hgrow="ALWAYS" />
                      </children>
                   </HBox>
                   <StackPane fx:id="spContent" alignment="CENTER" VBox.vgrow="ALWAYS">
