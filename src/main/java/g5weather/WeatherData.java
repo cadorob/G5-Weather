@@ -84,10 +84,13 @@ public class WeatherData {
         @JsonProperty("wind_speed_10m")
         private List<Double> windSpeed;
 
+        private List<Double> precipitation;
+
         public List<String> getTime(){ return time; }
         public List<Double> getTemperature() { return temperature; }
         public List<Integer> getHumidity() { return humidity; }
         public List<Double> getWindSpeed() { return windSpeed; }
+        public List<Double> getPrecipitation() { return precipitation; }
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -106,6 +109,9 @@ public class WeatherData {
         @JsonProperty("weather_code")
         private List<Integer> weatherCode;
 
+        @JsonProperty("uv_index_max")
+        private List<Double> uvIndexMax;
+
         @JsonProperty("sunrise")
         private List<String> sunrise;
 
@@ -117,6 +123,7 @@ public class WeatherData {
         public List<Double> getMinTemperature() { return minTemperature; }
         public List<Double> getPrecipitationSum() { return precipitationSum; }
         public List<Integer> getWeatherCode() { return weatherCode; }
+        public List<Double> getUvIndexMax() { return uvIndexMax; }
         public List<String> getSunrise() { return sunrise; }
         public List<String> getSunset() { return sunset; }
     }

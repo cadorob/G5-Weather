@@ -78,6 +78,21 @@ public class WeatherController {
     private HBox weeklyForecast;
 
     @FXML
+    private HBox hourlyPrecipitation;
+
+    @FXML
+    private Label currentPrecipitationLabel;
+
+    @FXML
+    private Label dailyPrecipitationLabel;
+
+    @FXML
+    private Label precipitationWindLabel;
+
+    @FXML
+    private Label uvIndexLabel;
+
+    @FXML
     private Label lblLeftTemperature;
 
     @FXML
@@ -162,6 +177,11 @@ public class WeatherController {
         windLabel.setText("");
         hourlyForecast.getChildren().clear();
         weeklyForecast.getChildren().clear();
+        hourlyPrecipitation.getChildren().clear();
+        currentPrecipitationLabel.setText("--");
+        dailyPrecipitationLabel.setText("--");
+        precipitationWindLabel.setText("--");
+        uvIndexLabel.setText("--");
         imgView.setImage(null);
         spContent.setVisible(false);
     }
@@ -322,6 +342,7 @@ public class WeatherController {
 
         updateOverview(latestWeather);
         updateWeeklyForecast(latestWeather);
+        updatePrecipitation(latestWeather);
         updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
         spContent.setVisible(true);
     }
@@ -349,6 +370,41 @@ public class WeatherController {
                     ? daily.getWeatherCode().get(day)
                     : null;
             addWeeklyForecastCard(date.format(DateTimeFormatter.ofPattern("EEE")), high, low, precipitation, weatherCode);
+        }
+    }
+
+    private void updatePrecipitation(WeatherData weather) {
+        WeatherData.Current current = weather.getCurrent();
+        currentPrecipitationLabel.setText(String.format("%.1f mm", current.getPrecipitation()));
+        precipitationWindLabel.setText(String.format("%.0f mph", current.getWindSpeed()));
+
+        WeatherData.Daily daily = weather.getDaily();
+        dailyPrecipitationLabel.setText(daily == null || daily.getPrecipitationSum() == null || daily.getPrecipitationSum().isEmpty()
+                || daily.getPrecipitationSum().get(0) == null
+                ? "--"
+                : String.format("%.1f mm", daily.getPrecipitationSum().get(0)));
+        uvIndexLabel.setText(daily == null || daily.getUvIndexMax() == null || daily.getUvIndexMax().isEmpty()
+                || daily.getUvIndexMax().get(0) == null
+                ? "--"
+                : String.format("%.0f", daily.getUvIndexMax().get(0)));
+
+        hourlyPrecipitation.getChildren().clear();
+        WeatherData.Hourly hourly = weather.getHourly();
+        if (hourly == null || hourly.getTime() == null || hourly.getPrecipitation() == null)
+            return;
+
+        LocalDateTime currentHour = LocalDateTime.parse(current.getTime()).withMinute(0).withSecond(0).withNano(0);
+        int hours = Math.min(hourly.getTime().size(), hourly.getPrecipitation().size());
+        int displayed = 0;
+        for (int hour = 0; hour < hours && displayed < 12; hour++) {
+            LocalDateTime time = LocalDateTime.parse(hourly.getTime().get(hour));
+            if (time.isBefore(currentHour))
+                continue;
+
+            Double precipitation = hourly.getPrecipitation().get(hour);
+            addForecastCard(hourlyPrecipitation, time.format(HOUR_FORMAT),
+                    precipitation == null ? "--" : String.format("%.1f mm", precipitation));
+            displayed++;
         }
     }
 
