@@ -44,7 +44,8 @@ build/
 !/LocationWindows/LocationWindows.cpp
 !/LocationWindows/CMakeLists.txt
 
-# Keep the Windows helper executable
+# Keep the compiled location helpers
 /bin/*
 !/bin/LocationWindows.exe
-!/bin/LocationMacOS
+!/bin/LocationMacOS.app/
+!/bin/LocationMacOS.app/**

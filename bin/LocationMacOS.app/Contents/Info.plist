@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>edu.g5weather.locationmacos</string>
+    <key>CFBundleName</key>
+    <string>G5 Weather</string>
+    <key>CFBundleDisplayName</key>
+    <string>G5 Weather</string>
+    <key>CFBundleExecutable</key>
+    <string>LocationMacOS</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>NSLocationUsageDescription</key>
+    <string>G5 Weather uses your location to show the local forecast.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>G5 Weather uses your location to show the local forecast.</string>
+</dict>
+</plist>
