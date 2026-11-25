@@ -125,7 +125,13 @@ public class WeatherController {
     @FXML
     private void initialize() {
         dashboardLocationLabel.setText("");
-        weatherTabs.selectedToggleProperty().addListener((observable, oldToggle, selectedToggle) -> showOverview(selectedToggle));
+        weatherTabs.selectedToggleProperty().addListener((observable, oldToggle, selectedToggle) -> {
+            if (selectedToggle == null && oldToggle != null) {
+                weatherTabs.selectToggle(oldToggle);
+                return;
+            }
+            showOverview(selectedToggle);
+        });
         showOverview(weatherTabs.getSelectedToggle());
         clearWeather();
     }
