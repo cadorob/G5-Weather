@@ -24,6 +24,9 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Toggle;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -89,9 +92,26 @@ public class WeatherController {
     private StackPane spContent;
 
     @FXML
+    private ToggleGroup weatherTabs;
+
+    @FXML
+    private ToggleButton btnTogOverview;
+
+    @FXML
+    private VBox overviewPane;
+
+    @FXML
     private void initialize() {
         dashboardLocationLabel.setText("");
+        weatherTabs.selectedToggleProperty().addListener((observable, oldToggle, selectedToggle) -> showOverview(selectedToggle));
+        showOverview(weatherTabs.getSelectedToggle());
         clearWeather();
+    }
+
+    private void showOverview(Toggle selectedToggle) {
+        boolean visible = selectedToggle == btnTogOverview;
+        overviewPane.setVisible(visible);
+        overviewPane.setManaged(visible);
     }
 
     // Clear the displayed weather
