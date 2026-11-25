@@ -100,6 +100,12 @@ public class WeatherData {
         @JsonProperty("temperature_2m_min")
         private List<Double> minTemperature;
 
+        @JsonProperty("precipitation_sum")
+        private List<Double> precipitationSum;
+
+        @JsonProperty("weather_code")
+        private List<Integer> weatherCode;
+
         @JsonProperty("sunrise")
         private List<String> sunrise;
 
@@ -109,6 +115,8 @@ public class WeatherData {
         public List<String> getTime() { return time; }
         public List<Double> getMaxTemperature() { return maxTemperature; }
         public List<Double> getMinTemperature() { return minTemperature; }
+        public List<Double> getPrecipitationSum() { return precipitationSum; }
+        public List<Integer> getWeatherCode() { return weatherCode; }
         public List<String> getSunrise() { return sunrise; }
         public List<String> getSunset() { return sunset; }
     }

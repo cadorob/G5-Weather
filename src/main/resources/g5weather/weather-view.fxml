@@ -135,7 +135,12 @@
                         </VBox>
                         <VBox fx:id="weeklyForecastPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
                            <children>
-                              <Label text="Weekly Forecast"/>
+                              <Label text="7-day forecast" textFill="#19324a">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <HBox fx:id="weeklyForecast" alignment="CENTER" maxWidth="Infinity" spacing="4.0" />
                            </children>
                         </VBox>
                         <VBox fx:id="precipitationPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">

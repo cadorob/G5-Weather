@@ -1,6 +1,7 @@
 package g5weather;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
@@ -72,6 +73,9 @@ public class WeatherController {
 
     @FXML
     private HBox hourlyForecast;
+
+    @FXML
+    private HBox weeklyForecast;
 
     @FXML
     private Label lblLeftTemperature;
@@ -151,6 +155,7 @@ public class WeatherController {
         humidityLabel.setText("");
         windLabel.setText("");
         hourlyForecast.getChildren().clear();
+        weeklyForecast.getChildren().clear();
         imgView.setImage(null);
         spContent.setVisible(false);
     }
@@ -310,26 +315,84 @@ public class WeatherController {
         lblLeftTemperature.setText(String.format("%.0f°", temperature));
 
         updateOverview(latestWeather);
+        updateWeeklyForecast(latestWeather);
         updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
         spContent.setVisible(true);
     }
 
     private void addForecastHour(String timeText, String temperatureText) {
-            VBox forecastHour = new VBox(8);
-            forecastHour.setAlignment(javafx.geometry.Pos.CENTER);
-            forecastHour.setMaxWidth(Double.MAX_VALUE);
-            forecastHour.setPadding(new Insets(4, 2, 4, 2));
-            forecastHour.setStyle("-fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 4; -fx-border-color: rgba(25,50,74,0.22); -fx-border-radius: 4; -fx-border-width: 1;");
-            HBox.setHgrow(forecastHour, Priority.ALWAYS);
+        addForecastCard(hourlyForecast, timeText, temperatureText);
+    }
 
-            Label time = new Label(timeText);
-            time.setStyle("-fx-font-size: 10px; -fx-text-fill: #36536b;");
+    private void updateWeeklyForecast(WeatherData weather) {
+        weeklyForecast.getChildren().clear();
 
-            Label temperature = new Label(temperatureText);
-            temperature.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #19324a;");
+        WeatherData.Daily daily = weather.getDaily();
+        if (daily == null || daily.getTime() == null || daily.getMaxTemperature() == null || daily.getMinTemperature() == null)
+            return;
 
-            forecastHour.getChildren().addAll(time, temperature);
-            hourlyForecast.getChildren().add(forecastHour);
+        int days = Math.min(daily.getTime().size(), Math.min(daily.getMaxTemperature().size(), daily.getMinTemperature().size()));
+        for (int day = 0; day < days; day++) {
+            LocalDate date = LocalDate.parse(daily.getTime().get(day));
+            Double high = daily.getMaxTemperature().get(day);
+            Double low = daily.getMinTemperature().get(day);
+            Double precipitation = daily.getPrecipitationSum() != null && day < daily.getPrecipitationSum().size()
+                    ? daily.getPrecipitationSum().get(day)
+                    : null;
+            Integer weatherCode = daily.getWeatherCode() != null && day < daily.getWeatherCode().size()
+                    ? daily.getWeatherCode().get(day)
+                    : null;
+            addWeeklyForecastCard(date.format(DateTimeFormatter.ofPattern("EEE")), high, low, precipitation, weatherCode);
+        }
+    }
+
+    private void addWeeklyForecastCard(String day, Double high, Double low, Double precipitation, Integer weatherCode) {
+        VBox card = new VBox(5);
+        card.setAlignment(javafx.geometry.Pos.CENTER);
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.setPadding(new Insets(8, 2, 8, 2));
+        card.setStyle("-fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 4; -fx-border-color: rgba(25,50,74,0.22); -fx-border-radius: 4; -fx-border-width: 1;");
+        HBox.setHgrow(card, Priority.ALWAYS);
+
+        Label dayLabel = new Label(day);
+        dayLabel.setStyle("-fx-font-size: 10px; -fx-text-fill: #36536b;");
+        card.getChildren().add(dayLabel);
+
+        if (weatherCode != null) {
+            ImageView icon = new ImageView(weatherIcon(weatherCode));
+            icon.setFitWidth(28);
+            icon.setFitHeight(28);
+            icon.setPreserveRatio(true);
+            card.getChildren().add(icon);
+        }
+
+        addForecastValue(card, "Max temp", high == null ? "--" : String.format("%.0f°", high));
+        addForecastValue(card, "Min temp", low == null ? "--" : String.format("%.0f°", low));
+        addForecastValue(card, "Precip", precipitation == null ? "--" : String.format("%.1f mm", precipitation));
+        weeklyForecast.getChildren().add(card);
+    }
+
+    private static void addForecastValue(VBox card, String label, String value) {
+        Label forecastValue = new Label(label + ": " + value);
+        forecastValue.setStyle("-fx-font-size: 9px; -fx-text-fill: #19324a;");
+        card.getChildren().add(forecastValue);
+    }
+
+    private static void addForecastCard(HBox destination, String timeText, String temperatureText) {
+        VBox forecastCard = new VBox(8);
+        forecastCard.setAlignment(javafx.geometry.Pos.CENTER);
+        forecastCard.setMaxWidth(Double.MAX_VALUE);
+        forecastCard.setPadding(new Insets(8, 2, 8, 2));
+        forecastCard.setStyle("-fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 4; -fx-border-color: rgba(25,50,74,0.22); -fx-border-radius: 4; -fx-border-width: 1;");
+        HBox.setHgrow(forecastCard, Priority.ALWAYS);
+
+        Label time = new Label(timeText);
+        time.setStyle("-fx-font-size: 10px; -fx-text-fill: #36536b;");
+        Label temperature = new Label(temperatureText);
+        temperature.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #19324a;");
+
+        forecastCard.getChildren().addAll(time, temperature);
+        destination.getChildren().add(forecastCard);
     }
 
     // Display the weather overview
@@ -364,6 +427,10 @@ public class WeatherController {
 
     // Display the weather icon
     private void updateWeatherIcon(int code) {
+        imgView.setImage(weatherIcon(code));
+    }
+
+    private static Image weatherIcon(int code) {
         String filename = switch (code) {
             case 0 -> "036-sun.png";
             case 1, 2 -> "partly_cloudy.png";
@@ -375,8 +442,8 @@ public class WeatherController {
             default -> "";
         };
 
-        URL resource = filename.isBlank() ? null : getClass().getResource("images/" + filename);
-        imgView.setImage(resource == null ? null : new Image(resource.toExternalForm()));
+        URL resource = filename.isBlank() ? null : WeatherController.class.getResource("images/" + filename);
+        return resource == null ? null : new Image(resource.toExternalForm());
     }
 
     private static String weatherDescription(int code) {
