@@ -98,7 +98,25 @@ public class WeatherController {
     private ToggleButton btnTogOverview;
 
     @FXML
+    private ToggleButton btnTogWeeklyForecast;
+
+    @FXML
+    private ToggleButton btnTogPrecipitation;
+
+    @FXML
+    private ToggleButton btnTogAbout;
+
+    @FXML
     private VBox overviewPane;
+
+    @FXML
+    private VBox weeklyForecastPane;
+
+    @FXML
+    private VBox precipitationPane;
+
+    @FXML
+    private VBox aboutPane;
 
     @FXML
     private void initialize() {
@@ -109,9 +127,20 @@ public class WeatherController {
     }
 
     private void showOverview(Toggle selectedToggle) {
-        boolean visible = selectedToggle == btnTogOverview;
-        overviewPane.setVisible(visible);
-        overviewPane.setManaged(visible);
+        boolean showOverview = selectedToggle == btnTogOverview;
+        boolean showWeeklyForecast = selectedToggle == btnTogWeeklyForecast;
+        boolean showPrecipitation = selectedToggle == btnTogPrecipitation;
+        boolean showAbout = selectedToggle == btnTogAbout;
+
+        overviewPane.setVisible(showOverview);
+        overviewPane.setManaged(showOverview);
+        weeklyForecastPane.setVisible(showWeeklyForecast);
+        weeklyForecastPane.setManaged(showWeeklyForecast);
+        precipitationPane.setVisible(showPrecipitation);
+        precipitationPane.setManaged(showPrecipitation);
+        aboutPane.setVisible(showAbout);
+        aboutPane.setManaged(showAbout);
+
     }
 
     // Clear the displayed weather
