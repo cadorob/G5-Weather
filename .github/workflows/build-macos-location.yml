@@ -23,7 +23,7 @@ jobs:
         run: |
           test -x bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
           plutil -lint bin/LocationMacOS.app/Contents/Info.plist
-          lipo -verify_arch arm64 x86_64 bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
+          lipo bin/LocationMacOS.app/Contents/MacOS/LocationMacOS -verify_arch arm64 x86_64
           lipo -archs bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
 
       - name: Ad-hoc sign for development testing
