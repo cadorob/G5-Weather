@@ -5,7 +5,9 @@
     <key>CFBundleIdentifier</key>
     <string>edu.g5weather.locationmacos</string>
     <key>CFBundleName</key>
-    <string>LocationMacOS</string>
+    <string>G5 Weather</string>
+    <key>CFBundleDisplayName</key>
+    <string>G5 Weather</string>
     <key>CFBundleExecutable</key>
     <string>LocationMacOS</string>
     <key>CFBundlePackageType</key>

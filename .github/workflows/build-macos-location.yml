@@ -21,14 +21,18 @@ jobs:
 
       - name: Verify executable and architectures
         run: |
-          test -f bin/LocationMacOS
-          lipo -archs bin/LocationMacOS
+          test -x bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
+          plutil -lint bin/LocationMacOS.app/Contents/Info.plist
+          lipo -verify_arch arm64 x86_64 bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
+          lipo -archs bin/LocationMacOS.app/Contents/MacOS/LocationMacOS
 
       - name: Ad-hoc sign for development testing
-        run: codesign --force --sign - bin/LocationMacOS
+        run: |
+          codesign --force --sign - bin/LocationMacOS.app
+          codesign --verify --strict --verbose=2 bin/LocationMacOS.app
 
-      - name: Package executable
-        run: ditto -c -k --keepParent bin/LocationMacOS LocationMacOS.zip
+      - name: Package application bundle
+        run: ditto -c -k --keepParent bin/LocationMacOS.app LocationMacOS.zip
 
       - name: Upload compiled helper
         uses: actions/upload-artifact@v4
