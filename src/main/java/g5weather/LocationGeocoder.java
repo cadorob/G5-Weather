@@ -66,6 +66,44 @@ public final class LocationGeocoder {
         }).sorted(Comparator.comparingInt(LocationResult::agreement).reversed().thenComparing(LocationResult::displayName)).toList();	// put matching results first
     }
 
+    // Search for a city or postal code
+    public List<LocationResult> search(String query) throws IOException, InterruptedException {
+        String uri = "https://geocoding-api.open-meteo.com/v1/search?name=" + URLEncoder.encode(query.strip(), StandardCharsets.UTF_8) + "&count=20&language=en&format=json";
+        JsonNode data = request(uri);
+        List<LocationResult> locations = new ArrayList<>();
+
+        if (data.path("error").asBoolean(false))
+            throw new IOException("Location search failed");
+
+        for (JsonNode item : data.path("results")) {
+            double latitude = item.path("latitude").asDouble(Double.NaN);
+            double longitude = item.path("longitude").asDouble(Double.NaN);
+
+            if (!Double.isFinite(latitude) || !Double.isFinite(longitude) || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180)
+                continue;
+
+            String city = item.path("name").asText("");
+            String region = firstText(item, "admin1", "admin2");
+            String country = item.path("country").asText("");
+            String countryCode = item.path("country_code").asText("");
+
+            if (!city.isBlank())
+                locations.add(new LocationResult(city, region, country, countryCode, latitude, longitude, null, "Manual", 1, 1, "Open-Meteo"));
+        }
+
+        return locations;
+    }
+
+    // Get the name of a newly detected location
+    public List<LocationResult> lookupAutomatically(LocationCoordinates coordinates, String source) {
+        Place place = fromBigDataCloud(coordinates);
+
+        if (place == null)
+            return List.of(new LocationResult("", "", "", "", coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), source, 1, 1, source + " coordinates"));
+
+        return List.of(new LocationResult(place.city(), place.region(), place.country(), place.countryCode(), coordinates.latitude(), coordinates.longitude(), finiteAccuracy(coordinates.accuracyMeters()), source, 1, 1, place.provider()));
+    }
+
     private static Double finiteAccuracy(double accuracy) {
         return Double.isFinite(accuracy) && accuracy >= 0 ? accuracy : null;
     }
@@ -145,7 +183,7 @@ public final class LocationGeocoder {
         HttpRequest request = HttpRequest.newBuilder(URI.create(uri)).timeout(Duration.ofSeconds(6)).header("Accept", "application/json").header("User-Agent", "G5-Weather/0.1 (JavaFX student project)").GET().build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         if (response.statusCode() != 200 || response.body().length() > 200_000)
-            throw new IOException("Reverse geocoding rejected: HTTP " + response.statusCode());
+            throw new IOException("Geocoding rejected: HTTP " + response.statusCode());
         return JSON.readTree(response.body());
     }
 }

@@ -2,9 +2,20 @@ package g5weather;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.CompletableFuture;
+
+import java.util.Objects;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -19,8 +30,36 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.net.URL;
+
 public class WeatherController {
     private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a");
+
+    private static final int WEATHER_UPDATE_MINUTES = 15;
+    private static final int LOCATION_UPDATE_MINUTES = 60;
+
+    private final LocationPreferences locationPreferences = new LocationPreferences();
+    private final LocationManager locationManager = new LocationManager();
+
+    private LocationPreferences.Settings settings = new LocationPreferences.Settings(null, false, 0);
+    private WeatherData latestWeather;
+
+    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "G5-Weather-Scheduler");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    private ScheduledFuture<?> weatherTimer;
+    private ScheduledFuture<?> locationTimer;
+
+    private boolean weatherUpdating;
+    private boolean locationUpdating;
+    private boolean locationDialogOpen;
+    private boolean stopped;
+
+    private long weatherRevision;
+    private long locationRevision;
 
     @FXML
     private Button btnLeftSearch;
@@ -44,12 +83,186 @@ public class WeatherController {
     private Label windLabel;
 
     @FXML
-    private void initialize() {
-        LocalTime currentHour = LocalTime.now().withMinute(0).withSecond(0).withNano(0);
+    private ImageView imgView;
 
-        for (int hour = 0; hour < 12; hour++) {
-            addForecastHour(currentHour.plusHours(hour).format(HOUR_FORMAT), "--");
+    @FXML
+    private StackPane spContent;
+
+    @FXML
+    private void initialize() {
+        dashboardLocationLabel.setText("");
+        clearWeather();
+    }
+
+    // Clear the displayed weather
+    private void clearWeather() {
+        latestWeather = null;
+        lblLeftTemperature.setText("");
+        lblLeftConditions.setText("");
+        humidityLabel.setText("");
+        windLabel.setText("");
+        hourlyForecast.getChildren().clear();
+        imgView.setImage(null);
+        spContent.setVisible(false);
+    }
+
+    // Load the saved location at startup
+    public void start() {
+        applySettings(locationPreferences.load());
+        scheduleLocationUpdates();
+
+        if (settings.autoUpdate())
+            checkCurrentLocation();
+        else if (settings.location() == null)
+            openLocationView();
+    }
+
+    // Schedule weather updates
+    private void scheduleWeatherUpdates() {
+        if (weatherTimer != null)
+            weatherTimer.cancel(false);
+
+        if (settings.location() != null)
+            weatherTimer = scheduler.scheduleAtFixedRate(() -> Platform.runLater(this::refreshWeather), WEATHER_UPDATE_MINUTES, WEATHER_UPDATE_MINUTES, TimeUnit.MINUTES);
+    }
+
+    // Schedule location updates
+    private void scheduleLocationUpdates() {
+        if (locationTimer != null)
+            locationTimer.cancel(false);
+
+        if (settings.autoUpdate())
+            locationTimer = scheduler.scheduleAtFixedRate(() -> Platform.runLater(this::checkCurrentLocation), LOCATION_UPDATE_MINUTES, LOCATION_UPDATE_MINUTES, TimeUnit.MINUTES);
+    }
+
+    // Apply the selected location and settings
+    private void applySettings(LocationPreferences.Settings next) {
+        LocationResult previous = settings.location();
+        settings = next;
+        locationRevision++;
+
+        LocationResult location = settings.location();
+        if (!Objects.equals(previous, location)) {
+            weatherRevision++;
+            weatherUpdating = false;
+            clearWeather();
+
+            dashboardLocationLabel.setText(location == null ? "" : location.displayName());
+            dashboardLocationLabel.setTooltip(null);
+
+            scheduleWeatherUpdates();
+            refreshWeather();
         }
+    }
+
+    // Save the selected location
+    private boolean saveSelectedLocation(LocationPreferences.Settings next) {
+        if (!locationPreferences.save(next))
+            return false;
+
+        applySettings(next);
+        scheduleLocationUpdates();
+        return true;
+    }
+
+    // Check for a location change
+    private void checkCurrentLocation() {
+        if (stopped || !settings.autoUpdate() || locationUpdating || locationDialogOpen)
+            return;
+
+        locationUpdating = true;
+
+        LocationResult previous = settings.location();
+        long revision = locationRevision;
+
+        CompletableFuture.supplyAsync(() -> locationManager.detectAutomatically(previous)).whenComplete((result, error) -> Platform.runLater(() -> {
+            locationUpdating = false;
+
+            if (stopped || revision != locationRevision || locationDialogOpen || !settings.autoUpdate())
+                return;
+
+            if (error != null || result == null || result.selectedIndex() < 0 || result.selectedIndex() >= result.locations().size()) {
+                dashboardLocationLabel.setTooltip(new Tooltip(result == null ? "Automatic location check failed" : result.status()));
+
+                if (previous == null)
+                    openLocationView();
+
+                return;
+            }
+
+            LocationResult detected = result.locations().get(result.selectedIndex());
+
+            if (Objects.equals(previous, detected) || LocationManager.canAutomaticallyReplace(previous, detected)) {
+                LocationPreferences.Settings next = new LocationPreferences.Settings(detected, true, System.currentTimeMillis());
+
+                if (locationPreferences.save(next)) {
+                    applySettings(next);
+                    dashboardLocationLabel.setTooltip(new Tooltip(result.status()));
+                } else
+                    dashboardLocationLabel.setTooltip(new Tooltip("Could not save the updated location"));
+            }
+        }));
+    }
+
+    // Retrieve the weather for the selected location
+    private void refreshWeather() {
+        if (stopped || weatherUpdating || settings.location() == null)
+            return;
+
+        weatherUpdating = true;
+
+        LocationResult location = settings.location();
+        long revision = weatherRevision;
+
+        if (latestWeather == null)
+            lblLeftTemperature.setText("Loading...");
+
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                WeatherData weather = WeatherRequest.fetch(location);
+
+                if (weather == null || weather.getCurrent() == null)
+                    throw new IOException("Weather data missing");
+
+                return weather;
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                throw new CompletionException(exception);
+            } catch (IOException exception) {
+                throw new CompletionException(exception);
+            }
+        }).whenComplete((weather, error) -> Platform.runLater(() -> {
+            if (stopped || revision != weatherRevision)
+                return;
+
+            weatherUpdating = false;
+
+            if (error != null || weather == null) {
+                if (latestWeather == null) {
+                    lblLeftTemperature.setText("--");
+                    lblLeftConditions.setText("Weather unavailable");
+                } else
+                    lblLeftConditions.setText(weatherDescription(latestWeather.getCurrent().getWeatherCode()) + " (refresh failed)");
+
+                return;
+            }
+
+            latestWeather = weather;
+            displayWeather();
+        }));
+    }
+
+    // Display the latest weather
+    private void displayWeather() {
+        if (latestWeather == null)
+            return;
+
+        double temperature = latestWeather.getCurrent().getTemperature();
+        lblLeftTemperature.setText(String.format("%.0f°", temperature));
+
+        updateOverview(latestWeather);
+        updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
+        spContent.setVisible(true);
     }
 
     private void addForecastHour(String timeText, String temperatureText) {
@@ -70,6 +283,7 @@ public class WeatherController {
             hourlyForecast.getChildren().add(forecastHour);
     }
 
+    // Display the weather overview
     private void updateOverview(WeatherData weather) {
         WeatherData.Current current = weather.getCurrent();
         lblLeftConditions.setText(weatherDescription(current.getWeatherCode()));
@@ -77,13 +291,43 @@ public class WeatherController {
         windLabel.setText(String.format("%.0f mph", current.getWindSpeed()));
 
         hourlyForecast.getChildren().clear();
+
         WeatherData.Hourly hourly = weather.getHourly();
-        int hours = Math.min(12, Math.min(hourly.getTime().size(), hourly.getTemperature().size()));
-        for (int hour = 0; hour < hours; hour++) {
-            String time = LocalDateTime.parse(hourly.getTime().get(hour)).format(HOUR_FORMAT);
-            String temperature = String.format("%.0f°", hourly.getTemperature().get(hour));
-            addForecastHour(time, temperature);
+        if (hourly == null || hourly.getTime() == null || hourly.getTemperature() == null)
+            return;
+
+        LocalDateTime currentHour = LocalDateTime.parse(current.getTime()).withMinute(0).withSecond(0).withNano(0);
+        int hours = Math.min(hourly.getTime().size(), hourly.getTemperature().size());
+        int displayed = 0;
+
+        // Display twelve hours starting with the current hour
+        for (int hour = 0; hour < hours && displayed < 12; hour++) {
+            LocalDateTime time = LocalDateTime.parse(hourly.getTime().get(hour));
+
+            if (time.isBefore(currentHour))
+                continue;
+
+            Double temperature = hourly.getTemperature().get(hour);
+            addForecastHour(time.format(HOUR_FORMAT), temperature == null ? "--" : String.format("%.0f°", temperature));
+            displayed++;
         }
+    }
+
+    // Display the weather icon
+    private void updateWeatherIcon(int code) {
+        String filename = switch (code) {
+            case 0 -> "036-sun.png";
+            case 1, 2 -> "partly_cloudy.png";
+            case 3 -> "018-cloudy-day-1.png";
+            case 45, 48 -> "005-foggy-day.png";
+            case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> "003-rain.png";
+            case 71, 73, 75, 77, 85, 86 -> "019-snowing.png";
+            case 95, 96, 99 -> "028-storm.png";
+            default -> "";
+        };
+
+        URL resource = filename.isBlank() ? null : getClass().getResource("images/" + filename);
+        imgView.setImage(resource == null ? null : new Image(resource.toExternalForm()));
     }
 
     private static String weatherDescription(int code) {
@@ -100,43 +344,45 @@ public class WeatherController {
         };
     }
 
+    // Open the location window
     @FXML
-    private void openLocationView() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("location-view.fxml"));
+    private void openLocationView() {
+        if (locationDialogOpen)
+            return;
 
-        Stage dialog = new Stage();
-        dialog.setTitle("Choose Location");
-        dialog.setScene(new Scene(loader.load()));
-        LocationController locationController = loader.getController();
-        // Callback for when location is selected
-        locationController.setOnLocationSelected(location -> {
-            dashboardLocationLabel.setText(location.displayName());
-            lblLeftTemperature.setText("Loading...");
+        locationDialogOpen = true;
+        locationRevision++;
 
-            CompletableFuture.supplyAsync(() -> {
-                try {
-                    return WeatherRequest.fetch(location);
-                } catch (IOException | InterruptedException exception) {
-                    throw new RuntimeException(exception);
-                }
-            }).thenAccept(weather -> Platform.runLater(() -> {
-                double temperature = weather.getCurrent().getTemperature();
-                lblLeftTemperature.setText(String.format("%.0f°", temperature));
-                updateOverview(weather);
-            })).exceptionally(error -> {
-                Platform.runLater(() -> {
-                    lblLeftTemperature.setText("--");
-                    lblLeftConditions.setText("Weather unavailable");
-                    humidityLabel.setText("--");
-                    windLabel.setText("--");
-                });
-                return null;
-            });
-        });
-        dialog.initOwner(btnLeftSearch.getScene().getWindow());
-        dialog.initModality(Modality.WINDOW_MODAL);
-        dialog.setResizable(false);
-        dialog.setOnShown(event -> dialog.getScene().lookup("#btnSearch").requestFocus());
-        dialog.showAndWait();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("location-view.fxml"));
+
+            Stage dialog = new Stage();
+            dialog.setTitle("Choose Location");
+            dialog.setScene(new Scene(loader.load()));
+
+            LocationController locationController = loader.getController();
+            locationController.setInitialSettings(settings, locationManager);
+            locationController.setOnLocationSelected(this::saveSelectedLocation);
+
+            dialog.initOwner(btnLeftSearch.getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.setResizable(false);
+            dialog.setOnShown(event -> dialog.getScene().lookup("#btnSearch").requestFocus());
+            dialog.setOnHidden(event -> locationController.dispose());
+            dialog.showAndWait();
+        } catch (IOException exception) {
+            lblLeftConditions.setText("Could not open location window");
+            exception.printStackTrace();
+        } finally {
+            locationDialogOpen = false;
+        }
+    }
+
+    // Stop the scheduled updates
+    public void shutdown() {
+        stopped = true;
+        weatherRevision++;
+        locationRevision++;
+        scheduler.shutdownNow();
     }
 }

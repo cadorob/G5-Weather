@@ -8,7 +8,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
@@ -40,11 +39,7 @@
                   </HBox>
                   <HBox alignment="CENTER" maxHeight="224.0" minHeight="224.0" prefHeight="224.0">
                      <children>
-                        <ImageView fx:id="imgView" fitHeight="224.0" fitWidth="320.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/partly_cloudy.png" />
-                           </image>
-                        </ImageView>
+                        <ImageView fx:id="imgView" fitHeight="224.0" fitWidth="320.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                   </HBox>
                   <VBox alignment="CENTER_LEFT" spacing="8.0">
@@ -52,15 +47,15 @@
                         <Insets bottom="0.0" left="36.0" right="12.0" top="0.0" />
                      </padding>
                      <children>
-                        <Label fx:id="lblLeftTemperature" text="71°">
+                        <Label fx:id="lblLeftTemperature">
                            <font>
                               <Font size="50.0" />
                            </font>
                         </Label>
-                        <Label fx:id="lblLeftConditions" text="Partly cloudy" />
+                        <Label fx:id="lblLeftConditions" />
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                            <children>
-                              <Label fx:id="dashboardLocationLabel" text="Chicago, IL" />
+                              <Label fx:id="dashboardLocationLabel" />
                               <Button fx:id="btnLeftSearch" accessibleText="Search or detect location" mnemonicParsing="false" onAction="#openLocationView" text="Search" />
                            </children>
                         </HBox>
@@ -114,7 +109,7 @@
                                                 <Font name="System Bold" size="10.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="humidityLabel" text="--" textFill="#19324a">
+                                          <Label fx:id="humidityLabel" textFill="#19324a">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -128,7 +123,7 @@
                                                 <Font name="System Bold" size="10.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="windLabel" text="--" textFill="#19324a">
+                                          <Label fx:id="windLabel" textFill="#19324a">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>

@@ -23,8 +23,8 @@
             <Label text="Search for a city or use your device's location." wrapText="true" />
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <TextField fx:id="txtCitySearch" prefHeight="34.0" promptText="City or postal code" HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnSearch" defaultButton="true" mnemonicParsing="false" prefHeight="34.0" text="Search" />
+                  <TextField fx:id="txtCitySearch" onAction="#searchLocation" prefHeight="34.0" promptText="City or postal code" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnSearch" defaultButton="true" mnemonicParsing="false" onAction="#searchLocation" prefHeight="34.0" text="Search" />
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -57,7 +57,7 @@
             <Separator />
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                <children>
-                  <Button fx:id="btnCancel" mnemonicParsing="false" onAction="#cancelLocationView" text="Cancel" />
+                  <Button fx:id="btnCancel" cancelButton="true" mnemonicParsing="false" onAction="#cancelLocationView" text="Cancel" />
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="btnSaveLocation" mnemonicParsing="false" onAction="#saveLocation" text="Save and Close" />
                </children>

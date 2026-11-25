@@ -7,6 +7,7 @@ module g5weather {
     requires com.fasterxml.jackson.core;
     requires com.fasterxml.jackson.databind;
     requires org.freedesktop.dbus;
+    requires java.prefs;
 
     opens g5weather to javafx.fxml, com.fasterxml.jackson.databind;
     exports g5weather;
