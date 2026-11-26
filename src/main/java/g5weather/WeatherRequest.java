@@ -21,7 +21,7 @@ class WeatherRequest {
                 + "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code"
                 + "&hourly=temperature_2m,relative_humidity_2m,precipitation,visibility,wind_speed_10m,wind_direction_10m,weather_code"
                 + "&daily=temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset,weather_code"
-                + "&temperature_unit=fahrenheit"
+                + "&temperature_unit=celsius"
                 + "&wind_speed_unit=mph"
                 + "&timezone=auto";
 

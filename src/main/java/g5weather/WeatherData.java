@@ -3,6 +3,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+// All temperatures are now stored in Celsius - Cosmin
 @JsonIgnoreProperties(ignoreUnknown = true) // added this so if it runs into any unused JSON it wont explode -ashley
 public class WeatherData {
     @JsonProperty("latitude")
