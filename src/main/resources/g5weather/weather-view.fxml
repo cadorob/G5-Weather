@@ -135,12 +135,71 @@
                         </VBox>
                         <VBox fx:id="weeklyForecastPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
                            <children>
-                              <Label text="Weekly Forecast"/>
+                              <Label text="7-day forecast" textFill="#19324a">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <HBox fx:id="weeklyForecast" alignment="CENTER" maxWidth="Infinity" spacing="4.0" />
                            </children>
                         </VBox>
                         <VBox fx:id="precipitationPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
                            <children>
-                              <Label text="Precipitation"/>
+                              <Label text="Precipitation details" textFill="#19324a">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <HBox alignment="CENTER" spacing="8.0">
+                                 <children>
+                                    <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="CURRENT" textFill="#36536b">
+                                             <font>
+                                                <Font name="System Bold" size="9.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="currentPrecipitationLabel" text="--" textFill="#19324a" />
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="TODAY TOTAL" textFill="#36536b">
+                                             <font>
+                                                <Font name="System Bold" size="9.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="dailyPrecipitationLabel" text="--" textFill="#19324a" />
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="WIND" textFill="#36536b">
+                                             <font>
+                                                <Font name="System Bold" size="9.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="precipitationWindLabel" text="--" textFill="#19324a" />
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="MAX UV TODAY" textFill="#36536b">
+                                             <font>
+                                                <Font name="System Bold" size="9.0" />
+                                             </font>
+                                          </Label>
+                                          <Label fx:id="uvIndexLabel" text="--" textFill="#19324a" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Label text="Hourly precipitation (next 12 hours)" textFill="#36536b">
+                                 <font>
+                                    <Font name="System Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <HBox fx:id="hourlyPrecipitation" alignment="CENTER" maxWidth="Infinity" prefHeight="54.0" spacing="4.0" />
                            </children>
                         </VBox>
                         <VBox fx:id="aboutPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
