@@ -28,6 +28,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -44,6 +45,9 @@ public class WeatherController {
 
     private final LocationPreferences locationPreferences = new LocationPreferences();
     private final LocationManager locationManager = new LocationManager();
+
+    private final WeatherPreferences weatherPreferences = new WeatherPreferences();
+    private TemperatureUnit temperatureUnit = TemperatureUnit.FAHRENHEIT;
 
     private LocationPreferences.Settings settings = new LocationPreferences.Settings(null, false, 0);
     private WeatherData latestWeather;
@@ -126,6 +130,9 @@ public class WeatherController {
     private ToggleButton btnTogAbout;
 
     @FXML
+    private ComboBox<String> cmbUnit;
+
+    @FXML
     private VBox overviewPane;
 
     @FXML
@@ -148,7 +155,27 @@ public class WeatherController {
             showOverview(selectedToggle);
         });
         showOverview(weatherTabs.getSelectedToggle());
+
+        // Load the saved temperature unit
+        temperatureUnit = weatherPreferences.loadTemperatureUnit();
+        cmbUnit.setValue(temperatureUnit.getSymbol());
+        cmbUnit.valueProperty().addListener((observable, previous, selected) -> changeTemperatureUnit(selected));
+
         clearWeather();
+    }
+
+    // Change and save the temperature unit
+    private void changeTemperatureUnit(String selected) {
+        if (selected == null)
+            return;
+
+        temperatureUnit = TemperatureUnit.fromSymbol(selected);
+
+        boolean saved = weatherPreferences.saveTemperatureUnit(temperatureUnit);
+        cmbUnit.setTooltip(saved ? null : new Tooltip("Could not save temperature unit"));
+
+        if (latestWeather != null)
+            updateTemperatures(latestWeather);
     }
 
     private void showOverview(Toggle selectedToggle) {
@@ -337,12 +364,10 @@ public class WeatherController {
         if (latestWeather == null)
             return;
 
-        double temperature = latestWeather.getCurrent().getTemperature();
-        lblLeftTemperature.setText(String.format("%.0f°", temperature));
-
         updateOverview(latestWeather);
         updateWeeklyForecast(latestWeather);
         updatePrecipitation(latestWeather);
+        updateTemperatures(latestWeather);
         updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
         spContent.setVisible(true);
     }
@@ -474,6 +499,11 @@ public class WeatherController {
         lblLeftConditions.setText(weatherDescription(current.getWeatherCode()));
         humidityLabel.setText(current.getHumidity() + "%");
         windLabel.setText(String.format("%.0f mph", current.getWindSpeed()));
+    }
+
+    // Display temperatures in the selected unit
+    private void updateTemperatures(WeatherData weather) {
+        lblLeftTemperature.setText(TemperatureConverter.format(weather.getCurrent().getTemperature(), temperatureUnit));
 
         hourlyForecast.getChildren().clear();
 
@@ -481,7 +511,7 @@ public class WeatherController {
         if (hourly == null || hourly.getTime() == null || hourly.getTemperature() == null)
             return;
 
-        LocalDateTime currentHour = LocalDateTime.parse(current.getTime()).withMinute(0).withSecond(0).withNano(0);
+        LocalDateTime currentHour = LocalDateTime.parse(weather.getCurrent().getTime()).withMinute(0).withSecond(0).withNano(0);
         int hours = Math.min(hourly.getTime().size(), hourly.getTemperature().size());
         int displayed = 0;
 
@@ -496,7 +526,7 @@ public class WeatherController {
             Integer weatherCode = hourly.getWeatherCode() != null && hour < hourly.getWeatherCode().size()
                     ? hourly.getWeatherCode().get(hour)
                     : null;
-            addForecastHour(time.format(HOUR_FORMAT), temperature == null ? "--" : String.format("%.0f°", temperature), weatherCode);
+            addForecastHour(time.format(HOUR_FORMAT), TemperatureConverter.format(temperature, temperatureUnit), weatherCode);
             displayed++;
         }
     }
