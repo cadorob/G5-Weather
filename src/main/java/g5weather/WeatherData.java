@@ -86,11 +86,15 @@ public class WeatherData {
 
         private List<Double> precipitation;
 
+        @JsonProperty("weather_code")
+        private List<Integer> weatherCode;
+
         public List<String> getTime(){ return time; }
         public List<Double> getTemperature() { return temperature; }
         public List<Integer> getHumidity() { return humidity; }
         public List<Double> getWindSpeed() { return windSpeed; }
         public List<Double> getPrecipitation() { return precipitation; }
+        public List<Integer> getWeatherCode() { return weatherCode; }
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
