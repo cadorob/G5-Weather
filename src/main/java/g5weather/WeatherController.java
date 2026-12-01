@@ -373,7 +373,8 @@ public class WeatherController {
         updateWeeklyForecast(latestWeather);
         updatePrecipitation(latestWeather);
         updateTemperatures(latestWeather);
-        updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
+        updateWeatherIcon(latestWeather.getCurrent().getWeatherCode(),
+                latestWeather.getCurrent().getIsDay() != null && latestWeather.getCurrent().getIsDay() == 0);
         updateBackground(latestWeather.getCurrent());
         spContent.setVisible(true);
     }
@@ -394,8 +395,8 @@ public class WeatherController {
         dashboardLocationLabel.setStyle(overviewTextStyle);
     }
 
-    private void addForecastHour(String timeText, String temperatureText, Integer weatherCode) {
-        addForecastCard(hourlyForecast, timeText, temperatureText, weatherCode);
+    private void addForecastHour(String timeText, String temperatureText, Integer weatherCode, boolean nighttime) {
+        addForecastCard(hourlyForecast, timeText, temperatureText, weatherCode, nighttime);
     }
 
     private void updateWeeklyForecast(WeatherData weather) {
@@ -450,7 +451,7 @@ public class WeatherController {
 
             Double precipitation = hourly.getPrecipitation().get(hour);
             addForecastCard(hourlyPrecipitation, time.format(HOUR_FORMAT),
-                    precipitation == null ? "--" : String.format("%.1f mm", precipitation), null);
+                    precipitation == null ? "--" : String.format("%.1f mm", precipitation), null, false);
             displayed++;
         }
     }
@@ -468,7 +469,7 @@ public class WeatherController {
         card.getChildren().add(dayLabel);
 
         if (weatherCode != null) {
-            ImageView icon = new ImageView(weatherIcon(weatherCode));
+            ImageView icon = new ImageView(weatherIcon(weatherCode, false));
             icon.setFitWidth(28);
             icon.setFitHeight(28);
             icon.setPreserveRatio(true);
@@ -487,7 +488,8 @@ public class WeatherController {
         card.getChildren().add(forecastValue);
     }
 
-    private static void addForecastCard(HBox destination, String timeText, String temperatureText, Integer weatherCode) {
+    private static void addForecastCard(HBox destination, String timeText, String temperatureText, Integer weatherCode,
+            boolean nighttime) {
         VBox forecastCard = new VBox(8);
         forecastCard.setAlignment(javafx.geometry.Pos.CENTER);
         forecastCard.setMaxWidth(Double.MAX_VALUE);
@@ -499,7 +501,7 @@ public class WeatherController {
         time.setStyle("-fx-font-size: 10px; -fx-text-fill: #36536b;");
         forecastCard.getChildren().add(time);
         if (weatherCode != null) {
-            Image image = weatherIcon(weatherCode);
+            Image image = weatherIcon(weatherCode, nighttime);
             if (image != null) {
                 ImageView icon = new ImageView(image);
                 icon.setFitWidth(24);
@@ -548,22 +550,25 @@ public class WeatherController {
             Integer weatherCode = hourly.getWeatherCode() != null && hour < hourly.getWeatherCode().size()
                     ? hourly.getWeatherCode().get(hour)
                     : null;
-            addForecastHour(time.format(HOUR_FORMAT), TemperatureConverter.format(temperature, temperatureUnit), weatherCode);
+            boolean nighttime = hourly.getIsDay() != null && hour < hourly.getIsDay().size()
+                    && hourly.getIsDay().get(hour) != null && hourly.getIsDay().get(hour) == 0;
+            addForecastHour(time.format(HOUR_FORMAT), TemperatureConverter.format(temperature, temperatureUnit),
+                    weatherCode, nighttime);
             displayed++;
         }
     }
 
     // Display the weather icon
-    private void updateWeatherIcon(int code) {
-        imgView.setImage(weatherIcon(code));
+    private void updateWeatherIcon(int code, boolean nighttime) {
+        imgView.setImage(weatherIcon(code, nighttime));
     }
 
-    private static Image weatherIcon(int code) {
+    private static Image weatherIcon(int code, boolean nighttime) {
         String filename = switch (code) {
-            case 0 -> "036-sun.png";
-            case 1, 2 -> "009-cloudy-day.png";
-            case 3 -> "018-cloudy-day-1.png";
-            case 45, 48 -> "005-foggy-day.png";
+            case 0 -> nighttime ? "007-night.png" : "036-sun.png";
+            case 1, 2 -> nighttime ? "031-cloudy-night-1.png" : "009-cloudy-day.png";
+            case 3 -> nighttime ? "027-cloudy-night.png" : "018-cloudy-day-1.png";
+            case 45, 48 -> nighttime ? "008-foggy-night.png" : "005-foggy-day.png";
             case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> "003-rain.png";
             case 71, 73, 75, 77, 85, 86 -> "019-snowing.png";
             case 95, 96, 99 -> "028-storm.png";
