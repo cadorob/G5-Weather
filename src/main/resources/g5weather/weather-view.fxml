@@ -53,12 +53,12 @@
                            </font>
                         </Label>
                         <Label fx:id="lblLeftConditions" />
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <VBox alignment="CENTER_LEFT" spacing="10.0">
                            <children>
                               <Label fx:id="dashboardLocationLabel" />
                               <Button fx:id="btnLeftSearch" accessibleText="Search or detect location" mnemonicParsing="false" onAction="#openLocationView" text="Search" />
                            </children>
-                        </HBox>
+                        </VBox>
                      </children>
                   </VBox>
                </children>
