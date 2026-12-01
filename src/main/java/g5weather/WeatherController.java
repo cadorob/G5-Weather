@@ -39,6 +39,7 @@ import java.net.URL;
 
 public class WeatherController {
     private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a");
+    private static final String DEFAULT_BACKGROUND_COLOR = "#81b7e3";
 
     private static final int WEATHER_UPDATE_MINUTES = 15;
     private static final int LOCATION_UPDATE_MINUTES = 60;
@@ -71,6 +72,9 @@ public class WeatherController {
 
     @FXML
     private Button btnLeftSearch;
+
+    @FXML
+    private StackPane spMain;
 
     @FXML
     private Label dashboardLocationLabel;
@@ -198,6 +202,7 @@ public class WeatherController {
     // Clear the displayed weather
     private void clearWeather() {
         latestWeather = null;
+        spMain.setStyle("-fx-background-color: " + DEFAULT_BACKGROUND_COLOR + ";");
         lblLeftTemperature.setText("");
         lblLeftConditions.setText("");
         humidityLabel.setText("");
@@ -369,7 +374,20 @@ public class WeatherController {
         updatePrecipitation(latestWeather);
         updateTemperatures(latestWeather);
         updateWeatherIcon(latestWeather.getCurrent().getWeatherCode());
+        updateBackground(latestWeather.getCurrent());
         spContent.setVisible(true);
+    }
+
+    private void updateBackground(WeatherData.Current current) {
+        int weatherCode = current.getWeatherCode();
+        String color = switch (weatherCode) {
+            case 71, 73, 75, 77, 85, 86 -> "#f5f5f0";
+            case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99 -> "#666666";
+            default -> current.getIsDay() != null && current.getIsDay() == 0
+                    ? "#1e3a5f"
+                    : DEFAULT_BACKGROUND_COLOR;
+        };
+        spMain.setStyle("-fx-background-color: " + color + ";");
     }
 
     private void addForecastHour(String timeText, String temperatureText, Integer weatherCode) {

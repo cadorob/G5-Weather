@@ -63,12 +63,16 @@ public class WeatherData {
         @JsonProperty("weather_code")
         private int weatherCode;
 
+        @JsonProperty("is_day")
+        private Integer isDay;
+
         public String getTime() { return time; }
         public double getTemperature() { return temperature; }
         public int getHumidity() { return humidity; }
         public double getPrecipitation() { return precipitation; }
         public double getWindSpeed() { return windSpeed; }
         public int getWeatherCode() { return weatherCode; }
+        public Integer getIsDay() { return isDay; }
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
