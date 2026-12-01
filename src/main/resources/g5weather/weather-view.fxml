@@ -270,7 +270,7 @@
                                                    <children>
                                                       <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <Label text="Cosmin" textFill="#19324a">
+                                                            <Label text="Cosmin Dorobantu" textFill="#19324a">
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
                                                             <Label text="OS geolocation lookup service with IP-based fallback, API calls, JavaFX layouts" textFill="#547087" wrapText="true">
@@ -280,7 +280,7 @@
                                                       </VBox>
                                                       <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <Label text="Ashley" textFill="#19324a">
+                                                            <Label text="Ashley Lawrence" textFill="#19324a">
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
                                                             <Label text="JavaFX layouts, UI theming, connecting data to variables" textFill="#547087" wrapText="true">
@@ -294,7 +294,7 @@
                                                    <children>
                                                       <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <Label text="Max" textFill="#19324a">
+                                                            <Label text="Max McConomy" textFill="#19324a">
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
                                                             <Label text="UI concept, documentation" textFill="#547087" wrapText="true">
@@ -304,7 +304,7 @@
                                                       </VBox>
                                                       <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;" HBox.hgrow="ALWAYS">
                                                          <children>
-                                                            <Label text="Viral" textFill="#19324a">
+                                                            <Label text="Viral Pithadiya" textFill="#19324a">
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
                                                             <Label text="Documentation, testing" textFill="#547087" wrapText="true">
