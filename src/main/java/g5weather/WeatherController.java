@@ -380,14 +380,18 @@ public class WeatherController {
 
     private void updateBackground(WeatherData.Current current) {
         int weatherCode = current.getWeatherCode();
+        boolean nighttime = current.getIsDay() != null && current.getIsDay() == 0;
         String color = switch (weatherCode) {
             case 71, 73, 75, 77, 85, 86 -> "#f5f5f0";
             case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99 -> "#666666";
-            default -> current.getIsDay() != null && current.getIsDay() == 0
-                    ? "#1e3a5f"
-                    : DEFAULT_BACKGROUND_COLOR;
+            default -> nighttime ? "#1e3a5f" : DEFAULT_BACKGROUND_COLOR;
         };
         spMain.setStyle("-fx-background-color: " + color + ";");
+        String overviewTextColor = nighttime ? "#d3d3d3" : "#000000";
+        String overviewTextStyle = "-fx-text-fill: " + overviewTextColor + ";";
+        lblLeftTemperature.setStyle(overviewTextStyle);
+        lblLeftConditions.setStyle(overviewTextStyle);
+        dashboardLocationLabel.setStyle(overviewTextStyle);
     }
 
     private void addForecastHour(String timeText, String temperatureText, Integer weatherCode) {
