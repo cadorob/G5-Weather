@@ -26,7 +26,6 @@
                <children>
                   <HBox fx:id="topBar" alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="10.0">
                      <children>
-                        <Button fx:id="btnSettings" accessibleText="Settings" mnemonicParsing="false" prefHeight="44.0" prefWidth="88.0" text="Settings" textAlignment="CENTER" />
                         <ComboBox fx:id="cmbUnit" prefHeight="44.0" prefWidth="88.0" value="°F">
                            <items>
                               <FXCollections fx:factory="observableArrayList">
@@ -134,7 +133,7 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox fx:id="weeklyForecastPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
+                        <VBox fx:id="weeklyForecastPane" managed="false" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false">
                            <children>
                               <Label text="7-day forecast" textFill="#19324a">
                                  <font>
@@ -144,7 +143,7 @@
                               <HBox fx:id="weeklyForecast" alignment="CENTER" maxWidth="Infinity" spacing="4.0" />
                            </children>
                         </VBox>
-                        <VBox fx:id="precipitationPane" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false" managed="false">
+                        <VBox fx:id="precipitationPane" managed="false" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false">
                            <children>
                               <Label text="Precipitation details" textFill="#19324a">
                                  <font>
@@ -203,7 +202,7 @@
                               <HBox fx:id="hourlyPrecipitation" alignment="CENTER" maxWidth="Infinity" prefHeight="54.0" spacing="4.0" />
                            </children>
                         </VBox>
-                        <VBox fx:id="aboutPane" maxHeight="Infinity" maxWidth="620.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;" visible="false" managed="false">
+                        <VBox fx:id="aboutPane" managed="false" maxHeight="Infinity" maxWidth="620.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;" visible="false">
                            <children>
                               <HBox alignment="CENTER_LEFT" spacing="8.0">
                                  <children>
