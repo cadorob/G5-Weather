@@ -39,7 +39,7 @@ import java.net.URL;
 
 public class WeatherController {
     private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a");
-    private static final String DEFAULT_BACKGROUND_COLOR = "#81b7e3";
+    private static final String DEFAULT_BACKGROUND_GRADIENT = "linear-gradient(to top, #87ceeb 0%, #5b9bd5 100%)";
 
     private static final int WEATHER_UPDATE_MINUTES = 15;
     private static final int LOCATION_UPDATE_MINUTES = 60;
@@ -205,7 +205,7 @@ public class WeatherController {
     // Clear the displayed weather
     private void clearWeather() {
         latestWeather = null;
-        spMain.setStyle("-fx-background-color: " + DEFAULT_BACKGROUND_COLOR + ";");
+        spMain.setStyle("-fx-background-color: " + DEFAULT_BACKGROUND_GRADIENT + ";");
         lblLeftTemperature.setText("");
         lblLeftConditions.setText("");
         humidityLabel.setText("");
@@ -386,13 +386,18 @@ public class WeatherController {
     private void updateBackground(WeatherData.Current current) {
         int weatherCode = current.getWeatherCode();
         boolean nighttime = current.getIsDay() != null && current.getIsDay() == 0;
-        String color = switch (weatherCode) {
-            case 71, 73, 75, 77, 85, 86 -> "#f5f5f0";
-            case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99 -> "#666666";
-            default -> nighttime ? "#1e3a5f" : DEFAULT_BACKGROUND_COLOR;
+        String gradient = switch (weatherCode) {
+            case 71, 73, 75, 77, 85, 86 -> "linear-gradient(to top, #e9f4f9 0%, #c5dce9 100%)";
+            case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> "linear-gradient(to top, #8b9399 0%, #5e6366 100%)";
+            case 95, 96, 99 -> "linear-gradient(to bottom, #b7c9d6 0%, #8fa9bd 100%)";
+            default -> nighttime
+                    ? "linear-gradient(to bottom, #172a4a 0%, #355c7d 100%)"
+                    : DEFAULT_BACKGROUND_GRADIENT;
         };
-        spMain.setStyle("-fx-background-color: " + color + ";");
-        String overviewTextColor = nighttime ? "#d3d3d3" : "#000000";
+        spMain.setStyle("-fx-background-color: " + gradient + ";");
+        boolean snowy = weatherCode == 71 || weatherCode == 73 || weatherCode == 75 || weatherCode == 77
+                || weatherCode == 85 || weatherCode == 86;
+        String overviewTextColor = nighttime && !snowy ? "#d3d3d3" : "#000000";
         String overviewTextStyle = "-fx-text-fill: " + overviewTextColor + ";";
         lblLeftTemperature.setStyle(overviewTextStyle);
         lblLeftConditions.setStyle(overviewTextStyle);
