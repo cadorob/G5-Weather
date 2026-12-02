@@ -86,7 +86,10 @@ public class WeatherController {
     private HBox weeklyForecast;
 
     @FXML
-    private HBox hourlyPrecipitation;
+    private HBox hourlyPrecipitationFirstRow;
+
+    @FXML
+    private HBox hourlyPrecipitationSecondRow;
 
     @FXML
     private Label currentPrecipitationLabel;
@@ -209,7 +212,8 @@ public class WeatherController {
         windLabel.setText("");
         hourlyForecast.getChildren().clear();
         weeklyForecast.getChildren().clear();
-        hourlyPrecipitation.getChildren().clear();
+        hourlyPrecipitationFirstRow.getChildren().clear();
+        hourlyPrecipitationSecondRow.getChildren().clear();
         currentPrecipitationLabel.setText("--");
         dailyPrecipitationLabel.setText("--");
         precipitationWindLabel.setText("--");
@@ -436,7 +440,8 @@ public class WeatherController {
                 ? "--"
                 : String.format("%.0f", daily.getUvIndexMax().get(0)));
 
-        hourlyPrecipitation.getChildren().clear();
+        hourlyPrecipitationFirstRow.getChildren().clear();
+        hourlyPrecipitationSecondRow.getChildren().clear();
         WeatherData.Hourly hourly = weather.getHourly();
         if (hourly == null || hourly.getTime() == null || hourly.getPrecipitation() == null)
             return;
@@ -450,7 +455,8 @@ public class WeatherController {
                 continue;
 
             Double precipitation = hourly.getPrecipitation().get(hour);
-            addForecastCard(hourlyPrecipitation, time.format(HOUR_FORMAT),
+            HBox row = displayed < 6 ? hourlyPrecipitationFirstRow : hourlyPrecipitationSecondRow;
+            addForecastCard(row, time.format(HOUR_FORMAT),
                     precipitation == null ? "--" : String.format("%.1f mm", precipitation), null, false);
             displayed++;
         }
