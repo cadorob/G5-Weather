@@ -26,6 +26,7 @@
                <children>
                   <HBox fx:id="topBar" alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="10.0">
                      <children>
+                        <Button fx:id="btnSettings" mnemonicParsing="false" onAction="#openSettingsView" prefHeight="44.0" prefWidth="88.0" text="Settings" />
                         <ComboBox fx:id="cmbUnit" prefHeight="44.0" prefWidth="88.0" value="°F">
                            <items>
                               <FXCollections fx:factory="observableArrayList">
@@ -154,7 +155,7 @@
                                  <children>
                                     <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Label text="CURRENT" textFill="#36536b">
+                                          <Label text="LAST 15 MIN" textFill="#36536b">
                                              <font>
                                                 <Font name="System Bold" size="9.0" />
                                              </font>
@@ -164,7 +165,7 @@
                                     </VBox>
                                     <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Label text="TODAY TOTAL" textFill="#36536b">
+                                          <Label text="TODAY FORECAST" textFill="#36536b">
                                              <font>
                                                 <Font name="System Bold" size="9.0" />
                                              </font>
@@ -257,7 +258,7 @@
                                                       <Font size="11.0" />
                                                    </font>
                                                 </Label>
-                                                <Label text="Windows 10 | Java JDK 26 | Supports macOS and Linux" textFill="#547087" wrapText="true">
+                                                <Label text="Java 25 | JavaFX 25 | Windows, macOS and Linux" textFill="#547087" wrapText="true">
                                                    <font>
                                                       <Font name="System Bold" size="9.0" />
                                                    </font>

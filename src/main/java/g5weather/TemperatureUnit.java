@@ -15,6 +15,11 @@ public enum TemperatureUnit {
         return symbol;
     }
 
+    @Override
+    public String toString() {
+        return symbol;
+    }
+
     // Get the unit from its symbol
     public static TemperatureUnit fromSymbol(String symbol) {
         for (TemperatureUnit unit : values())

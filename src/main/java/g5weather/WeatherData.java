@@ -3,7 +3,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-// All temperatures are now stored in Celsius - Cosmin
+// All measurements are stored in their original metric units: Celsius, meters per second, millimeters and meters - Cosmin
 @JsonIgnoreProperties(ignoreUnknown = true) // added this so if it runs into any unused JSON it wont explode -ashley
 public class WeatherData {
     @JsonProperty("latitude")
@@ -91,6 +91,11 @@ public class WeatherData {
 
         private List<Double> precipitation;
 
+        private List<Double> visibility;
+
+        @JsonProperty("wind_direction_10m")
+        private List<Double> windDirection;
+
         @JsonProperty("weather_code")
         private List<Integer> weatherCode;
 
@@ -101,6 +106,8 @@ public class WeatherData {
         public List<Double> getTemperature() { return temperature; }
         public List<Integer> getHumidity() { return humidity; }
         public List<Double> getWindSpeed() { return windSpeed; }
+        public List<Double> getVisibility() { return visibility; }
+        public List<Double> getWindDirection() { return windDirection; }
         public List<Double> getPrecipitation() { return precipitation; }
         public List<Integer> getWeatherCode() { return weatherCode; }
         public List<Integer> getIsDay() { return isDay; }

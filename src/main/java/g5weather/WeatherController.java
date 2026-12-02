@@ -34,6 +34,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.net.URL;
 
@@ -48,7 +49,7 @@ public class WeatherController {
     private final LocationManager locationManager = new LocationManager();
 
     private final WeatherPreferences weatherPreferences = new WeatherPreferences();
-    private TemperatureUnit temperatureUnit = TemperatureUnit.FAHRENHEIT;
+    private WeatherPreferences.Settings unitSettings;
 
     private LocationPreferences.Settings settings = new LocationPreferences.Settings(null, false, 0);
     private WeatherData latestWeather;
@@ -137,6 +138,9 @@ public class WeatherController {
     private ToggleButton btnTogAbout;
 
     @FXML
+    private Button btnSettings;
+
+    @FXML
     private ComboBox<String> cmbUnit;
 
     @FXML
@@ -163,26 +167,44 @@ public class WeatherController {
         });
         showOverview(weatherTabs.getSelectedToggle());
 
-        // Load the saved temperature unit
-        temperatureUnit = weatherPreferences.loadTemperatureUnit();
-        cmbUnit.setValue(temperatureUnit.getSymbol());
+        // Load the saved measurement units
+        unitSettings = weatherPreferences.load();
+        cmbUnit.setValue(unitSettings.temperatureUnit().getSymbol());
         cmbUnit.valueProperty().addListener((observable, previous, selected) -> changeTemperatureUnit(selected));
 
         clearWeather();
     }
 
-    // Change and save the temperature unit
+    // Change the temperature unit using the main window shortcut
     private void changeTemperatureUnit(String selected) {
         if (selected == null)
             return;
 
-        temperatureUnit = TemperatureUnit.fromSymbol(selected);
+        TemperatureUnit temperatureUnit = TemperatureUnit.fromSymbol(selected);
+        if (temperatureUnit == unitSettings.temperatureUnit())
+            return;
 
-        boolean saved = weatherPreferences.saveTemperatureUnit(temperatureUnit);
-        cmbUnit.setTooltip(saved ? null : new Tooltip("Could not save temperature unit"));
+        WeatherPreferences.Settings next = new WeatherPreferences.Settings(temperatureUnit, unitSettings.windSpeedUnit(), unitSettings.precipitationUnit());
+
+        if (!saveUnitSettings(next)) {
+            cmbUnit.setValue(unitSettings.temperatureUnit().getSymbol());
+            cmbUnit.setTooltip(new Tooltip("Could not save temperature unit"));
+        }
+    }
+
+    // Save and apply the selected measurement units
+    private boolean saveUnitSettings(WeatherPreferences.Settings next) {
+        if (!weatherPreferences.save(next))
+            return false;
+
+        unitSettings = next;
+        cmbUnit.setValue(unitSettings.temperatureUnit().getSymbol());
+        cmbUnit.setTooltip(null);
 
         if (latestWeather != null)
-            updateTemperatures(latestWeather);
+            updateUnitDisplays(latestWeather);
+
+        return true;
     }
 
     private void showOverview(Toggle selectedToggle) {
@@ -199,13 +221,16 @@ public class WeatherController {
         precipitationPane.setManaged(showPrecipitation);
         aboutPane.setVisible(showAbout);
         aboutPane.setManaged(showAbout);
-
+        spContent.setVisible(latestWeather != null || showAbout);
     }
 
     // Clear the displayed weather
     private void clearWeather() {
         latestWeather = null;
         spMain.setStyle("-fx-background-color: " + DEFAULT_BACKGROUND_GRADIENT + ";");
+        lblLeftTemperature.setStyle("");
+        lblLeftConditions.setStyle("");
+        dashboardLocationLabel.setStyle("");
         lblLeftTemperature.setText("");
         lblLeftConditions.setText("");
         humidityLabel.setText("");
@@ -219,7 +244,7 @@ public class WeatherController {
         precipitationWindLabel.setText("--");
         uvIndexLabel.setText("--");
         imgView.setImage(null);
-        spContent.setVisible(false);
+        spContent.setVisible(weatherTabs.getSelectedToggle() == btnTogAbout);
     }
 
     // Load the saved location at startup
@@ -374,13 +399,19 @@ public class WeatherController {
             return;
 
         updateOverview(latestWeather);
-        updateWeeklyForecast(latestWeather);
-        updatePrecipitation(latestWeather);
-        updateTemperatures(latestWeather);
-        updateWeatherIcon(latestWeather.getCurrent().getWeatherCode(),
-                latestWeather.getCurrent().getIsDay() != null && latestWeather.getCurrent().getIsDay() == 0);
+        updateUnitDisplays(latestWeather);
+        updateWeatherIcon(latestWeather.getCurrent().getWeatherCode(), latestWeather.getCurrent().getIsDay() != null && latestWeather.getCurrent().getIsDay() == 0);
         updateBackground(latestWeather.getCurrent());
         spContent.setVisible(true);
+    }
+
+    // Update all weather measurements using the selected units
+    private void updateUnitDisplays(WeatherData weather) {
+        windLabel.setText(UnitConverter.format(weather.getCurrent().getWindSpeed(), unitSettings.windSpeedUnit()));
+
+        updateTemperatures(weather);
+        updateWeeklyForecast(weather);
+        updatePrecipitation(weather);
     }
 
     private void updateBackground(WeatherData.Current current) {
@@ -432,21 +463,21 @@ public class WeatherController {
 
     private void updatePrecipitation(WeatherData weather) {
         WeatherData.Current current = weather.getCurrent();
-        currentPrecipitationLabel.setText(String.format("%.1f mm", current.getPrecipitation()));
-        precipitationWindLabel.setText(String.format("%.0f mph", current.getWindSpeed()));
+        currentPrecipitationLabel.setText(UnitConverter.format(current.getPrecipitation(), unitSettings.precipitationUnit()));
+        precipitationWindLabel.setText(UnitConverter.format(current.getWindSpeed(), unitSettings.windSpeedUnit()));
 
         WeatherData.Daily daily = weather.getDaily();
         dailyPrecipitationLabel.setText(daily == null || daily.getPrecipitationSum() == null || daily.getPrecipitationSum().isEmpty()
-                || daily.getPrecipitationSum().get(0) == null
                 ? "--"
-                : String.format("%.1f mm", daily.getPrecipitationSum().get(0)));
-        uvIndexLabel.setText(daily == null || daily.getUvIndexMax() == null || daily.getUvIndexMax().isEmpty()
-                || daily.getUvIndexMax().get(0) == null
+                : UnitConverter.format(daily.getPrecipitationSum().getFirst(), unitSettings.precipitationUnit()));
+
+        uvIndexLabel.setText(daily == null || daily.getUvIndexMax() == null || daily.getUvIndexMax().isEmpty() || daily.getUvIndexMax().getFirst() == null
                 ? "--"
-                : String.format("%.0f", daily.getUvIndexMax().get(0)));
+                : String.format("%.0f", daily.getUvIndexMax().getFirst()));
 
         hourlyPrecipitationFirstRow.getChildren().clear();
         hourlyPrecipitationSecondRow.getChildren().clear();
+
         WeatherData.Hourly hourly = weather.getHourly();
         if (hourly == null || hourly.getTime() == null || hourly.getPrecipitation() == null)
             return;
@@ -454,15 +485,15 @@ public class WeatherController {
         LocalDateTime currentHour = LocalDateTime.parse(current.getTime()).withMinute(0).withSecond(0).withNano(0);
         int hours = Math.min(hourly.getTime().size(), hourly.getPrecipitation().size());
         int displayed = 0;
+
         for (int hour = 0; hour < hours && displayed < 12; hour++) {
             LocalDateTime time = LocalDateTime.parse(hourly.getTime().get(hour));
-            if (time.isBefore(currentHour))
+            if (!time.isAfter(currentHour))
                 continue;
 
             Double precipitation = hourly.getPrecipitation().get(hour);
             HBox row = displayed < 6 ? hourlyPrecipitationFirstRow : hourlyPrecipitationSecondRow;
-            addForecastCard(row, time.format(HOUR_FORMAT),
-                    precipitation == null ? "--" : String.format("%.1f mm", precipitation), null, false);
+            addForecastCard(row, time.format(HOUR_FORMAT), UnitConverter.format(precipitation, unitSettings.precipitationUnit()), null, false);
             displayed++;
         }
     }
@@ -487,9 +518,9 @@ public class WeatherController {
             card.getChildren().add(icon);
         }
 
-        addForecastValue(card, "Max temp", high == null ? "--" : String.format("%.0f°", high));
-        addForecastValue(card, "Min temp", low == null ? "--" : String.format("%.0f°", low));
-        addForecastValue(card, "Precip", precipitation == null ? "--" : String.format("%.1f mm", precipitation));
+        addForecastValue(card, "Max temp", UnitConverter.format(high, unitSettings.temperatureUnit()));
+        addForecastValue(card, "Min temp", UnitConverter.format(low, unitSettings.temperatureUnit()));
+        addForecastValue(card, "Precip", UnitConverter.format(precipitation, unitSettings.precipitationUnit()));
         weeklyForecast.getChildren().add(card);
     }
 
@@ -533,12 +564,11 @@ public class WeatherController {
         WeatherData.Current current = weather.getCurrent();
         lblLeftConditions.setText(weatherDescription(current.getWeatherCode()));
         humidityLabel.setText(current.getHumidity() + "%");
-        windLabel.setText(String.format("%.0f mph", current.getWindSpeed()));
     }
 
     // Display temperatures in the selected unit
     private void updateTemperatures(WeatherData weather) {
-        lblLeftTemperature.setText(TemperatureConverter.format(weather.getCurrent().getTemperature(), temperatureUnit));
+        lblLeftTemperature.setText(UnitConverter.format(weather.getCurrent().getTemperature(), unitSettings.temperatureUnit()));
 
         hourlyForecast.getChildren().clear();
 
@@ -563,8 +593,8 @@ public class WeatherController {
                     : null;
             boolean nighttime = hourly.getIsDay() != null && hour < hourly.getIsDay().size()
                     && hourly.getIsDay().get(hour) != null && hourly.getIsDay().get(hour) == 0;
-            addForecastHour(time.format(HOUR_FORMAT), TemperatureConverter.format(temperature, temperatureUnit),
-                    weatherCode, nighttime);
+            addForecastHour(time.format(HOUR_FORMAT), UnitConverter.format(temperature, unitSettings.temperatureUnit()), weatherCode, nighttime);
+
             displayed++;
         }
     }
@@ -602,6 +632,31 @@ public class WeatherController {
             case 95, 96, 99 -> "Thunderstorm";
             default -> "Unknown conditions";
         };
+    }
+
+    // Open the settings window
+    @FXML
+    private void openSettingsView() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("settings-view.fxml"));
+
+            Stage dialog = new Stage(StageStyle.UTILITY);
+            dialog.setTitle("Settings");
+            dialog.setScene(new Scene(loader.load()));
+
+            SettingsController settingsController = loader.getController();
+            settingsController.setInitialSettings(unitSettings);
+            settingsController.setOnSettingsSaved(this::saveUnitSettings);
+
+            dialog.initOwner(btnSettings.getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.setResizable(false);
+            btnSettings.setTooltip(null);
+            dialog.showAndWait();
+        } catch (IOException exception) {
+            btnSettings.setTooltip(new Tooltip("Could not open settings window"));
+            exception.printStackTrace();
+        }
     }
 
     // Open the location window

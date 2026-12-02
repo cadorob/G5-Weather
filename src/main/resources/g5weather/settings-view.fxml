@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="270.0" prefWidth="300.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="g5weather.SettingsController">
+    <padding>
+        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+    </padding>
+    <!-- Measurement unit settings -->
+    <center>
+        <VBox alignment="TOP_LEFT" spacing="12.0">
+            <children>
+                <Label text="Choose your preferred measurement units." wrapText="true" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="150.0" text="Temperature" />
+                        <ComboBox fx:id="cmbTemperatureUnit" prefHeight="34.0" prefWidth="150.0" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="150.0" text="Wind speed" />
+                        <ComboBox fx:id="cmbWindSpeedUnit" prefHeight="34.0" prefWidth="150.0" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="150.0" text="Precipitation" />
+                        <ComboBox fx:id="cmbPrecipitationUnit" prefHeight="34.0" prefWidth="150.0" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblSettingsStatus" wrapText="true" />
+            </children>
+        </VBox>
+    </center>
+    <!-- Dialog buttons -->
+    <bottom>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="14.0" />
+            </padding>
+            <children>
+                <Separator />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnCancel" cancelButton="true" mnemonicParsing="false" onAction="#cancelSettingsView" text="Cancel" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnSaveSettings" mnemonicParsing="false" onAction="#saveSettings" text="Save and Close" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </bottom>
+</BorderPane>
