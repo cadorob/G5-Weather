@@ -98,7 +98,7 @@ public class LocationController {
     }
 
     // Search for a city or postal code
-    // 3.2.1.3 Manual Location Search: The user shall be able to search for different locations and update what location’s information is displayed based on the selected location. The default location will be automatic.
+    // RQMT 3.2.1.3: Manual Location Search: The user shall be able to search for different locations and update what location’s information is displayed based on the selected location. The default location will be automatic.
     @FXML
     private void searchLocation() {
         if (busy)

@@ -17,8 +17,8 @@ class WeatherRequest {
     private WeatherRequest() {}
 
     static WeatherData fetch(LocationResult location) throws IOException, InterruptedException {
-        // 3.2.2.1 API Request: The application will make a call to the Open-Meteo API passing a set of coordinates as parameters.
-        // 3.2.2.2 Acquiring Data: The application shall request information for temperature, hourly forecast, 7-day forecast and precipitation measurements.
+        // RQMT 3.2.2.1: API Request: The application will make a call to the Open-Meteo API passing a set of coordinates as parameters.
+        // RQMT 3.2.2.2: Acquiring Data: The application shall request information for temperature, hourly forecast, 7-day forecast and precipitation measurements.
         String uri = String.format(Locale.ROOT, "https://api.open-meteo.com/v1/forecast?latitude=%.6f&longitude=%.6f", location.latitude(), location.longitude())
                 + "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code,is_day"
                 + "&hourly=temperature_2m,relative_humidity_2m,precipitation,visibility,wind_speed_10m,wind_direction_10m,weather_code,is_day"
@@ -37,7 +37,7 @@ class WeatherRequest {
         if (response.statusCode() / 100 != 2)
             throw new IOException("Weather service returned HTTP " + response.statusCode());
 
-        // 3.2.2.3 JSON Parsing: The application will parse the JSON data received by the API call and use FasterXML/Jackson library to parse the data into Java variables.
+        // RQMT 3.2.2.3: JSON Parsing: The application will parse the JSON data received by the API call and use FasterXML/Jackson library to parse the data into Java variables.
         return MAPPER.readValue(response.body(), WeatherData.class);
     }
 }

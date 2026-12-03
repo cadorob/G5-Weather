@@ -4,7 +4,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 // All measurements are stored in their original metric units: Celsius, meters per second, millimeters and meters - Cosmin
-@JsonIgnoreProperties(ignoreUnknown = true) // added this so if it runs into any unused JSON it wont explode -ashley
+@JsonIgnoreProperties(ignoreUnknown = true) // If any unused JSON is detected, it is ignored. - Ashley
 public class WeatherData {
     @JsonProperty("latitude")
     private double latitude;
@@ -15,7 +15,7 @@ public class WeatherData {
     private Current current;
     private Hourly hourly;
     private Daily daily;
-    // these class names have to correspond to the JSON objects -ashley
+    // These class names have to correspond to the JSON objects. -Ashley
 
     public double getLatitude() { return latitude; }
     public double getLongitude() { return longitude; }
@@ -27,19 +27,18 @@ public class WeatherData {
     public static class Current {
         private String time;
 
-        // this is how you will get a property from JSON. as this is in the
-        // "current" class, jackson knows to get it from the "current" JSON
-        // object in the .json file. you use:
+        // This is how you will get a property from JSON. As this is in the
+        // "current" class, Jackson knows to get it from the "current" JSON
+        // object in the .json file. You use:
         //  @JsonProperty("property-name")
         //  private type variableName
-        // to declare a variable from the json. property-name represents the
-        // property we are obtaining from the json object we are within, if
-        // that makes sense. -ashley
+        // to declare a variable from the JSON. property-name represents the
+        // property we are obtaining from the JSON object we are within.
 
         @JsonProperty("temperature_2m")
         private double temperature;
 
-        // for example, this^ grabs a current temperature from this portion
+        // For example, this (above) grabs a current temperature from this portion
         // of JSON:
         //          "current": {
         //            "time": "2026-10-23T17:15",
@@ -77,7 +76,6 @@ public class WeatherData {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Hourly {
-        // TODO figure out how this corresponds to each hour; where it all pairs.
         private List<String> time;
 
         @JsonProperty("temperature_2m")

@@ -325,7 +325,7 @@ public class WeatherController {
             if (error != null || result == null || result.selectedIndex() < 0 || result.selectedIndex() >= result.locations().size()) {
                 dashboardLocationLabel.setTooltip(new Tooltip(result == null ? "Automatic location check failed" : result.status()));
 
-                // 3.2.1.2 Location fallback: If IP detection fails, the software will prompt for location input.
+                // RQMT 3.2.1.2: Location fallback: If IP detection fails, the software will prompt for location input.
                 if (previous == null)
                     openLocationView();
 
@@ -399,7 +399,7 @@ public class WeatherController {
         if (latestWeather == null)
             return;
 
-        // 3.1.1 Local Weather Report: software must generate local weather report, providing current weather conditions and future weather conditions for the following 7 days.
+        // RQMT 3.1.1: Local Weather Report: software must generate local weather report, providing current weather conditions and future weather conditions for the following 7 days.
         updateOverview(latestWeather);
         updateUnitDisplays(latestWeather);
         updateWeatherIcon(latestWeather.getCurrent().getWeatherCode(), latestWeather.getCurrent().getIsDay() != null && latestWeather.getCurrent().getIsDay() == 0);
@@ -407,7 +407,7 @@ public class WeatherController {
         spContent.setVisible(true);
     }
 
-    // 3.1.2 Weather conditions: weather conditions include details such as temperature, precipitation, wind speed/direction, etc.
+    // RQMT 3.1.2: Weather conditions: weather conditions include details such as temperature, precipitation, wind speed/direction, etc.
     // Update all weather measurements using the selected units
     private void updateUnitDisplays(WeatherData weather) {
         windLabel.setText(UnitConverter.format(weather.getCurrent().getWindSpeed(), unitSettings.windSpeedUnit()));
@@ -417,18 +417,18 @@ public class WeatherController {
         updatePrecipitation(weather);
     }
 
-    // 3.2.3.3 Dynamic Background: The application background color will dynamically adapt based on the time of day and precipitation conditions.
+    // RQMT 3.2.3.3: Dynamic Background: The application background color will dynamically adapt based on the time of day and precipitation conditions.
     private void updateBackground(WeatherData.Current current) {
         int weatherCode = current.getWeatherCode();
         boolean nighttime = current.getIsDay() != null && current.getIsDay() == 0;
         String gradient = switch (weatherCode) {
-            // 3.2.3.3.4 White during snowy conditions.
+            // RQMT 3.2.3.3.4: White during snowy conditions.
             case 71, 73, 75, 77, 85, 86 -> "linear-gradient(to top, #e9f4f9 0%, #c5dce9 100%)";
-            // 3.2.3.3.3 Gray during precipitation/storm conditions.
+            // RQMT 3.2.3.3.3: Gray during precipitation/storm conditions.
             case 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> "linear-gradient(to top, #8b9399 0%, #5e6366 100%)";
             case 95, 96, 99 -> "linear-gradient(to bottom, #b7c9d6 0%, #8fa9bd 100%)";
-            // 3.2.3.3.1 Light blue during daytime.
-            // 3.2.3.3.2 Dark blue during nighttime.
+            // RQMT 3.2.3.3.1: Light blue during daytime.
+            // RQMT 3.2.3.3.2: Dark blue during nighttime.
             default -> nighttime
                     ? "linear-gradient(to bottom, #172a4a 0%, #355c7d 100%)"
                     : DEFAULT_BACKGROUND_GRADIENT;
@@ -447,7 +447,7 @@ public class WeatherController {
         addForecastCard(hourlyForecast, timeText, temperatureText, weatherCode, nighttime);
     }
 
-    // 3.2.3.2.2 Weekly Forecast Tab: Displays the max temp, min temp, and overall precipitation for the next 7 days.
+    // RQMT 3.2.3.2.2: Weekly Forecast Tab: Displays the max temp, min temp, and overall precipitation for the next 7 days.
     private void updateWeeklyForecast(WeatherData weather) {
         weeklyForecast.getChildren().clear();
 
@@ -470,7 +470,7 @@ public class WeatherController {
         }
     }
 
-    // 3.2.3.2.3 Precipitation Tab: Displays information about precipitation in detail along with wind and UV.
+    // RQMT 3.2.3.2.3: Precipitation Tab: Displays information about precipitation in detail along with wind and UV.
     private void updatePrecipitation(WeatherData weather) {
         WeatherData.Current current = weather.getCurrent();
         currentPrecipitationLabel.setText(UnitConverter.format(current.getPrecipitation(), unitSettings.precipitationUnit()));
