@@ -1,4 +1,5 @@
 module g5weather {
+    // 3.3.1.3 GUI Stack: Graphical interface will be implemented using JavaFX/OpenFX.
     requires javafx.controls;
     requires javafx.fxml;
     requires java.net.http;

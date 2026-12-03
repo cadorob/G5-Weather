@@ -5,6 +5,7 @@ import java.util.Locale;
 public final class UnitConverter {
     private UnitConverter() {}
 
+    // 3.2.2.4 Unit conversion: The application will allow the user to convert the default unit from Fahrenheit to Celsius or Kelvin.
     // Convert C to the selected temperature unit
     public static double convert(double celsius, TemperatureUnit unit) {
         return switch (unit) {

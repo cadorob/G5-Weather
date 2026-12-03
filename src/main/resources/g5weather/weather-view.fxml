@@ -22,6 +22,7 @@
    <children>
       <HBox fillHeight="true" spacing="24.0">
          <children>
+            <!--  3.2.3.1 Dashboard: The Application will display a fixed dashboard on the left half of the application that displays the current weather conditions, temperature, and which location it is reading. -->
             <VBox alignment="TOP_LEFT" maxWidth="340.0" minWidth="300.0" prefWidth="320.0" spacing="14.0" HBox.hgrow="NEVER">
                <children>
                   <HBox fx:id="topBar" alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="10.0">
@@ -66,6 +67,7 @@
             </VBox>
             <VBox minWidth="440.0" spacing="14.0" HBox.hgrow="ALWAYS">
                <children>
+                  <!-- 3.2.3.2 Tabbed Navigation: The right half of the application will contain a tabbed interface that has four different views. -->
                   <HBox alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="0.0">
                      <children>
                         <ToggleButton fx:id="btnTogOverview" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" selected="true" text="Overview" HBox.hgrow="ALWAYS">
@@ -134,6 +136,8 @@
                               </HBox>
                            </children>
                         </VBox>
+                        <!-- 3.1.1 Local Weather Report: software must generate local weather report, providing current weather conditions and future weather conditions for the following 7 days. -->
+                        <!-- 3.2.3.2.2 Weekly Forecast Tab: Displays the max temp, min temp, and overall precipitation for the next 7 days. -->
                         <VBox fx:id="weeklyForecastPane" managed="false" maxHeight="220.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false">
                            <children>
                               <Label text="7-day forecast" textFill="#19324a">
@@ -144,6 +148,7 @@
                               <HBox fx:id="weeklyForecast" alignment="CENTER" maxWidth="Infinity" spacing="4.0" />
                            </children>
                         </VBox>
+                        <!-- 3.2.3.2.3 Precipitation Tab: Displays information about precipitation in detail along with wind and UV. -->
                         <VBox fx:id="precipitationPane" managed="false" maxHeight="260.0" maxWidth="620.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 18;" visible="false">
                            <children>
                               <Label text="Precipitation details" textFill="#19324a">
@@ -208,6 +213,7 @@
                               </VBox>
                            </children>
                         </VBox>
+                        <!-- 3.2.3.2.4 About Tab: Displays application data, author credits, and sources. -->
                         <VBox fx:id="aboutPane" managed="false" maxHeight="Infinity" maxWidth="620.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.58); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.65); -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;" visible="false">
                            <children>
                               <HBox alignment="CENTER_LEFT" spacing="8.0">
