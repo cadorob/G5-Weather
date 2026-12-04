@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>G5-Weather Downloads</title>
+        <style>
+            :root {
+                color: #19324a;
+                font-family: "Arial", system-ui, sans-serif;
+                background: linear-gradient(to top, #87ceeb 0%, #5b9bd5 100%);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100vh;
+            }
+
+            main {
+                width: min(100%, 840px);
+                margin: auto;
+                padding-top: 100px;
+            }
+
+            header {
+                margin-bottom: 28px;
+                text-align: center;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: clamp(2rem, 6vw, 2.8rem);
+                letter-spacing: -0.06em;
+            }
+
+            header p {
+                margin: 10px 0 0;
+                color: #294d69;
+            }
+
+            .platforms {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .platform {
+                padding: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.65);
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.58);
+                transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+            }
+
+            .platform.is-detected {
+                border-color: rgba(255, 255, 255, 0.95);
+                background: rgba(255, 255, 255, 0.82);
+                box-shadow: 0 8px 24px rgba(25, 50, 74, 0.12);
+            }
+
+            .platform-heading {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px 12px;
+                margin-bottom: 14px;
+            }
+
+            h2 {
+                margin: 0;
+                font-size: 1.2rem;
+            }
+
+            .detected-label {
+                display: none;
+                padding: 4px 9px;
+                border-radius: 999px;
+                background: #d8effa;
+                color: #17618b;
+                font-size: 0.75rem;
+                font-weight: 700;
+            }
+
+            .is-detected .detected-label {
+                display: inline-block;
+            }
+
+            .downloads {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .download-link {
+                display: inline-flex;
+                min-height: 42px;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 9px 13px;
+                border: 1px solid rgba(25, 50, 74, 0.16);
+                border-radius: 7px;
+                background: rgba(255, 255, 255, 0.62);
+                color: #17618b;
+                font-size: 0.92rem;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+            .download-link:hover {
+                border-color: rgba(23, 97, 139, 0.45);
+                background: #fff;
+                color: #104665;
+            }
+
+            .download-link:focus-visible {
+                outline: 3px solid #17618b;
+                outline-offset: 3px;
+            }
+
+            .file-extension {
+                color: #547087;
+                font-size: 0.8rem;
+                font-weight: 500;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header>
+                <img src="../src/main/resources/g5weather/images/044-eclipse.png" alt="G5-Weather">
+                <h1>Download G5-Weather</h1>
+            </header>
+
+            <div class="platforms">
+                <section class="platform" data-platform="windows" aria-labelledby="windows-heading">
+                    <div class="platform-heading">
+                        <h2 id="windows-heading">Windows</h2>
+                        <span class="detected-label">Your OS</span>
+                    </div>
+                    <div class="downloads">
+                        <a class="download-link" href="https://github.com/cadorob/G5-Weather/releases/download/v1.0.0/G5-Weather-1.0.0.exe">
+                            Windows installer <span class="file-extension">.exe</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="platform" data-platform="linux" aria-labelledby="linux-heading">
+                    <div class="platform-heading">
+                        <h2 id="linux-heading">Linux</h2>
+                        <span class="detected-label">Your OS</span>
+                    </div>
+                    <div class="downloads">
+                        <a class="download-link" href="https://github.com/cadorob/G5-Weather/releases/download/v1.0.0/g5-weather_1.0.0_amd64.deb">
+                            Debian / Ubuntu <span class="file-extension">.deb</span>
+                        </a>
+                        <a class="download-link" href="https://github.com/cadorob/G5-Weather/releases/download/v1.0.0/g5-weather-1.0.0-1.x86_64.rpm">
+                            Fedora / Red Hat <span class="file-extension">.rpm</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="platform" data-platform="macos" aria-labelledby="macos-heading">
+                    <div class="platform-heading">
+                        <h2 id="macos-heading">macOS</h2>
+                        <span class="detected-label">Your OS</span>
+                    </div>
+                    <div class="downloads">
+                        <a class="download-link" href="https://github.com/cadorob/G5-Weather/releases/download/v1.0.0/G5-Weather-1.0.0.dmg">
+                            Disk image <span class="file-extension">.dmg</span>
+                        </a>
+                        <a class="download-link" href="https://github.com/cadorob/G5-Weather/releases/download/v1.0.0/G5-Weather-1.0.0.pkg">
+                            Installer package <span class="file-extension">.pkg</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <script>
+            function getOSName() {
+                const userAgent = window.navigator.userAgent.toLowerCase();
+
+                if (userAgent.includes("windows nt")) {
+                    return "Windows";
+                }
+
+                if (userAgent.includes("mac os x")) {
+                    return "macOS";
+                }
+
+                if (userAgent.includes("linux")) {
+                    if (userAgent.includes("cros")) {
+                        return "Chrome OS";
+                    }
+                    return "Linux";
+                }
+
+                if (
+                    userAgent.includes("iphone") ||
+                    userAgent.includes("ipad") ||
+                    userAgent.includes("ipod")
+                ) {
+                    return "iOS";
+                }
+
+                if (userAgent.includes("android")) {
+                    return "Android";
+                }
+
+                return "Unknown";
+            }
+
+            const osName = getOSName();
+            const detectedOS = {
+                Windows: "windows",
+                macOS: "macos",
+                Linux: "linux",
+                "Chrome OS": "linux"
+            }[osName];
+
+            if (detectedOS) {
+                const detectedSection = document.querySelector(
+                    `.platform[data-platform="${detectedOS}"]`
+                );
+                if (detectedSection) {
+                    detectedSection.classList.add("is-detected");
+                }
+            }
+        </script>
+    </body>
+</html>
