@@ -9,6 +9,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
@@ -59,6 +60,7 @@
                            <children>
                               <Label fx:id="dashboardLocationLabel" wrapText="true"/>
                               <Button fx:id="btnLeftSearch" accessibleText="Search or detect location" mnemonicParsing="false" onAction="#openLocationView" text="Search" />
+                              <Hyperlink fx:id="lnkWeatherSource" mnemonicParsing="false" onAction="#openWeatherSource" style="-fx-padding: 0; -fx-font-size: 10px; -fx-text-fill: #000000;" text="Weather data by Open-Meteo.com" />
                            </children>
                         </VBox>
                      </children>
@@ -336,20 +338,63 @@
                                                       <Font name="System Bold" size="10.0" />
                                                    </font>
                                                 </Label>
-                                                <HBox spacing="7.0">
+                                                <VBox maxWidth="Infinity" spacing="7.0">
                                                    <children>
-                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;" HBox.hgrow="ALWAYS">
+                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;">
                                                          <children>
                                                             <Label text="Weather Data API" textFill="#19324a">
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
-                                                            <Label text="Open-Meteo Free Open-Source Weather API. URL: https://open-meteo.com/en/docs" textFill="#547087" wrapText="true">
+                                                            <Label text="Weather data and forecasts provided by Open-Meteo under the Creative Commons Attribution 4.0 International license (CC BY 4.0)." textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Hyperlink mnemonicParsing="false" onAction="#openWeatherSource" style="-fx-padding: 0; -fx-font-size: 9px; -fx-text-fill: #547087;" text="https://open-meteo.com/" />
+                                                            <Hyperlink mnemonicParsing="false" onAction="#openWeatherLicense" style="-fx-padding: 0; -fx-font-size: 9px; -fx-text-fill: #547087;" text="https://creativecommons.org/licenses/by/4.0/" />
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;">
+                                                         <children>
+                                                            <Label text="Geographic Search and Reverse Geocoding" textFill="#19324a">
+                                                               <font><Font name="System Bold" size="10.0" /></font>
+                                                            </Label>
+                                                            <Label text="Open-Meteo Geocoding API - city and postal code search." textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="GeoNames - geographic data under the Creative Commons Attribution license and optional reverse geocoding. https://www.geonames.org/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="BigDataCloud - reverse geocoding. https://www.bigdatacloud.com/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="Nominatim - reverse geocoding using OpenStreetMap data. © OpenStreetMap (ODbL). https://www.openstreetmap.org/copyright" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;">
+                                                         <children>
+                                                            <Label text="IP Address Identification and Geolocation" textFill="#19324a">
+                                                               <font><Font name="System Bold" size="10.0" /></font>
+                                                            </Label>
+                                                            <Label text="ipify - public IP address identification. https://www.ipify.org/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="IPWhois - IP geolocation. https://ipwhois.io/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="IPinfo - IP geolocation. https://ipinfo.io/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="GeoJS - IP geolocation. https://www.geojs.io/" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                            <Label text="This software includes GeoLite Data created by MaxMind, available from https://www.maxmind.com." textFill="#547087" wrapText="true">
                                                                <font><Font size="9.0" /></font>
                                                             </Label>
                                                          </children>
                                                       </VBox>
                                                    </children>
-                                                </HBox>
+                                                </VBox>
                                              </children>
                                           </VBox>
                                           <VBox maxWidth="Infinity" spacing="7.0">
@@ -377,6 +422,26 @@
                                                                <font><Font name="System Bold" size="10.0" /></font>
                                                             </Label>
                                                             <Label text="FasterXML / Jackson Databind Library" textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;">
+                                                         <children>
+                                                            <Label text="Native Location Services" textFill="#19324a">
+                                                               <font><Font name="System Bold" size="10.0" /></font>
+                                                            </Label>
+                                                            <Label text="Microsoft Windows Runtime Geolocation API, Apple Core Location, and Linux GeoClue 2." textFill="#547087" wrapText="true">
+                                                               <font><Font size="9.0" /></font>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox maxWidth="Infinity" spacing="3.0" style="-fx-background-color: rgba(255,255,255,0.55); -fx-background-radius: 6; -fx-padding: 8;">
+                                                         <children>
+                                                            <Label text="Linux D-Bus Integration" textFill="#19324a">
+                                                               <font><Font name="System Bold" size="10.0" /></font>
+                                                            </Label>
+                                                            <Label text="dbus-java - Java D-Bus implementation and native Unix socket transport. https://github.com/hypfvieh/dbus-java" textFill="#547087" wrapText="true">
                                                                <font><Font size="9.0" /></font>
                                                             </Label>
                                                          </children>

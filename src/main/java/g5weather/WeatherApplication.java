@@ -16,6 +16,7 @@ public class WeatherApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(WeatherApplication.class.getResource("weather-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         controller = fxmlLoader.getController();
+        controller.setHostServices(getHostServices());
         stage.setTitle("G5 Weather");
         stage.setScene(scene);
         stage.setResizable(false);

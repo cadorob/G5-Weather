@@ -1,1 +1,2 @@
 bin/LocationMacOS.app/** -text
+mvnw text eol=lf

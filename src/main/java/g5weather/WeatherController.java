@@ -20,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 
 import javafx.application.Platform;
+import javafx.application.HostServices;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -30,6 +31,7 @@ import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -72,6 +74,8 @@ public class WeatherController {
 
     private long weatherRevision;
     private long locationRevision;
+
+    private HostServices hostServices;
 
     @FXML
     private Button btnLeftSearch;
@@ -158,6 +162,9 @@ public class WeatherController {
     private VBox aboutPane;
 
     @FXML
+    private Hyperlink lnkWeatherSource;
+
+    @FXML
     private void initialize() {
         dashboardLocationLabel.setText("");
         weatherTabs.selectedToggleProperty().addListener((observable, oldToggle, selectedToggle) -> {
@@ -233,6 +240,7 @@ public class WeatherController {
         lblLeftTemperature.setStyle("");
         lblLeftConditions.setStyle("");
         dashboardLocationLabel.setStyle("");
+        lnkWeatherSource.setStyle("-fx-padding: 0; -fx-font-size: 10px; -fx-text-fill: #000000;");
         lblLeftTemperature.setText("");
         lblLeftConditions.setText("");
         humidityLabel.setText("");
@@ -449,6 +457,7 @@ public class WeatherController {
         lblLeftTemperature.setStyle(overviewTextStyle);
         lblLeftConditions.setStyle(overviewTextStyle);
         dashboardLocationLabel.setStyle(overviewTextStyle);
+        lnkWeatherSource.setStyle("-fx-padding: 0; -fx-font-size: 10px; " + overviewTextStyle);
     }
 
     private void addForecastHour(String timeText, String temperatureText, Integer weatherCode, boolean nighttime) {
@@ -717,5 +726,24 @@ public class WeatherController {
         weatherRevision++;
         locationRevision++;
         scheduler.shutdownNow();
+    }
+
+    // Set the application host services
+    public void setHostServices(HostServices hostServices) {
+        this.hostServices = hostServices;
+    }
+
+    // Open the weather data source website
+    @FXML
+    private void openWeatherSource() {
+        if (hostServices != null)
+            hostServices.showDocument("https://open-meteo.com/");
+    }
+
+    // Open the weather data license
+    @FXML
+    private void openWeatherLicense() {
+        if (hostServices != null)
+            hostServices.showDocument("https://creativecommons.org/licenses/by/4.0/");
     }
 }
