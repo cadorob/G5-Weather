@@ -18,6 +18,7 @@ public class WeatherApplication extends Application {
         controller = fxmlLoader.getController();
         stage.setTitle("G5 Weather");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
         Platform.runLater(controller::start);
     }

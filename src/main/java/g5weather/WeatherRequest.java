@@ -26,6 +26,7 @@ class WeatherRequest {
                 + "&temperature_unit=celsius"
                 + "&wind_speed_unit=ms"
                 + "&precipitation_unit=mm"
+                + "&forecast_days=7"
                 + "&timezone=auto";
 
         HttpRequest request = HttpRequest.newBuilder()

@@ -36,7 +36,7 @@ public class WeatherData {
         // property we are obtaining from the JSON object we are within.
 
         @JsonProperty("temperature_2m")
-        private double temperature;
+        private Double temperature;
 
         // For example, this (above) grabs a current temperature from this portion
         // of JSON:
@@ -51,26 +51,26 @@ public class WeatherData {
         //        },
 
         @JsonProperty("relative_humidity_2m")
-        private int humidity;
+        private Integer humidity;
 
         @JsonProperty("precipitation")
-        private double precipitation;
+        private Double precipitation;
 
         @JsonProperty("wind_speed_10m")
-        private double windSpeed;
+        private Double windSpeed;
 
         @JsonProperty("weather_code")
-        private int weatherCode;
+        private Integer weatherCode;
 
         @JsonProperty("is_day")
         private Integer isDay;
 
         public String getTime() { return time; }
-        public double getTemperature() { return temperature; }
-        public int getHumidity() { return humidity; }
-        public double getPrecipitation() { return precipitation; }
-        public double getWindSpeed() { return windSpeed; }
-        public int getWeatherCode() { return weatherCode; }
+        public Double getTemperature() { return temperature; }
+        public Integer getHumidity() { return humidity; }
+        public Double getPrecipitation() { return precipitation; }
+        public Double getWindSpeed() { return windSpeed; }
+        public Integer getWeatherCode() { return weatherCode; }
         public Integer getIsDay() { return isDay; }
     }
 

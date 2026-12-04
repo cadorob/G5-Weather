@@ -12,6 +12,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.Locale;
 
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.Image;
@@ -39,7 +40,8 @@ import javafx.stage.StageStyle;
 import java.net.URL;
 
 public class WeatherController {
-    private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a");
+    private static final DateTimeFormatter HOUR_FORMAT = DateTimeFormatter.ofPattern("h a", Locale.US);
+    private static final DateTimeFormatter DAY_FORMAT = DateTimeFormatter.ofPattern("EEE", Locale.US);
     private static final String DEFAULT_BACKGROUND_GRADIENT = "linear-gradient(to top, #87ceeb 0%, #5b9bd5 100%)";
 
     private static final int WEATHER_UPDATE_MINUTES = 15;
@@ -366,6 +368,12 @@ public class WeatherController {
                 if (weather == null || weather.getCurrent() == null)
                     throw new IOException("Weather data missing");
 
+                WeatherData.Current current = weather.getCurrent();
+                if (current.getTime() == null || current.getTemperature() == null || current.getHumidity() == null || current.getPrecipitation() == null || current.getWindSpeed() == null || current.getWeatherCode() == null)
+                    throw new IOException("Current weather data incomplete");
+
+                LocalDateTime.parse(current.getTime());
+
                 return weather;
             } catch (InterruptedException exception) {
                 Thread.currentThread().interrupt();
@@ -407,7 +415,7 @@ public class WeatherController {
         spContent.setVisible(true);
     }
 
-    // RQMT 3.1.2: Weather conditions: weather conditions include details such as temperature, precipitation, wind speed/direction, etc.
+    // RQMT 3.1.2: Weather conditions: weather conditions include details such as temperature, precipitation, wind speed, etc.
     // Update all weather measurements using the selected units
     private void updateUnitDisplays(WeatherData weather) {
         windLabel.setText(UnitConverter.format(weather.getCurrent().getWindSpeed(), unitSettings.windSpeedUnit()));
@@ -466,7 +474,7 @@ public class WeatherController {
             Integer weatherCode = daily.getWeatherCode() != null && day < daily.getWeatherCode().size()
                     ? daily.getWeatherCode().get(day)
                     : null;
-            addWeeklyForecastCard(date.format(DateTimeFormatter.ofPattern("EEE")), high, low, precipitation, weatherCode);
+            addWeeklyForecastCard(date.format(DAY_FORMAT), high, low, precipitation, weatherCode);
         }
     }
 

@@ -28,7 +28,7 @@ public final class LocationIP {
     private record Estimate(String city, String region, String country, String countryCode, double latitude, double longitude, Double accuracyMeters, String provider) {}
 
     public List<LocationResult> detect() {
-        // RQMT 3.2.1.1: IP Detection: User will be identified via IP address before application startup. This IP will be fed as a parameter  to the Open-Meteo API call to determine which location to display.
+        // RQMT 3.2.1.1: IP Detection: If OS-native location detection fails or is unavailable, the user's location will be identified via IP address geolocation.
         // Get the public IP and check all services
         String ip = resolvePublicIp();
         String pathIp = ip.isBlank() ? "" : ip;
